@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import "./RobotArmTesting.css";
+import ChapterHead from "./chapters/ChapterHead";
+import type { ChapterMeta } from "@/lib/chapters";
 
 const base = "/projects/serial-bus-robot-arm/testing";
 
@@ -64,19 +66,17 @@ function Clip({ e }: { e: Entry }) {
   );
 }
 
-export default function RobotArmTesting() {
+export default function RobotArmTesting({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section className="armTest gutter" aria-labelledby="arm-test-title">
-      <div className="armTestInner">
-        <header className="armTestHead">
-          <span className="armTestKicker">Lab notebook &middot; no sound</span>
-          <h2 id="arm-test-title">Testing &amp; learning</h2>
+    <>
+        <ChapterHead chapter={chapter} title="Moving it, breaking it, working out why.">
           <p>
             Software that works isn&apos;t the same as an arm that works. These
             are the clips and photos from the bench: moving it, breaking it and
             working out why.
           </p>
-        </header>
+          <p>None of the clips have sound.</p>
+        </ChapterHead>
 
         <ol className="armTestGrid">
           {entries.map((e, i) => (
@@ -102,7 +102,6 @@ export default function RobotArmTesting() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
+    </>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
 import Nav from "@/components/Nav";
+import ContactBand from "@/components/ContactBand";
+import { getProjects } from "@/lib/projects";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -62,8 +64,11 @@ export default function RootLayout({
         {/* The page shell: a 1440px sheet of paper floating on the desk. */}
         <div className="mx-auto max-w-[1440px] px-0 py-0 md:p-[26px]">
           <div className="overflow-clip rounded-[20px] bg-paper shadow-[var(--shadow-shell)]">
-            <Nav />
-            {children}
+            <Nav
+              projects={getProjects().map(({ slug, no, title, kind, tint }) => ({ slug, no, title, kind, tint }))}
+            />
+            <main>{children}</main>
+            <ContactBand />
           </div>
         </div>
       </body>

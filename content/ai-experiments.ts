@@ -279,7 +279,7 @@ export const studySites = {
 };
 
 export const skills = {
-  heading: "The skills repo",
+  heading: "So I gave it a memory",
   lede: "A skill is a file of instructions Claude loads for a certain kind of job. My repo holds 14, about 3,400 lines of instructions, scripts and references. A small script validates them and rebuilds the index.",
   links: [
     { label: "The repo", href: SKILLS },

@@ -25,7 +25,7 @@ export default function Panel({
       >
         {rows.map((r) => (
           <div key={r.key} className="flex justify-between gap-4">
-            <span className="text-muted">{r.key}</span>
+            <span className="shrink-0 text-[#6b675d]">{r.key}</span>
             <span className="text-right font-bold">{r.value}</span>
           </div>
         ))}

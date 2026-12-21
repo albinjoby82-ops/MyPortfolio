@@ -1,4 +1,4 @@
-/* GaelForce chapter 05: Timmy and recruiting. Uses the site's hard-shadow
+/* GaelForce: Timmy, recruiting and the field. Uses the site's hard-shadow
    card language (2px ink border, 4px offset shadow, no blur). */
 
 .timmyBlock {
@@ -6,9 +6,6 @@
   grid-template-columns: 280px minmax(0, 1fr) 280px;
   gap: 40px 64px;
   align-items: center;
-  margin-top: 70px;
-  padding-top: 56px;
-  border-top: 2px solid rgba(22, 24, 29, .32);
 }
 
 .timmyStories {
@@ -386,4 +383,9 @@
     padding-top: 44px;
   }
 
+}
+
+/* The field photos are the whole chapter, so they get a wide window. */
+.gfFieldPhotos {
+  max-width: 860px;
 }

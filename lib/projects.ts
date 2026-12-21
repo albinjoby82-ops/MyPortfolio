@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { Kind } from "@/content/site";
+import type { Chapter } from "@/lib/chapters";
 
 export type Spec = { key: string; value: string };
 export type Note = { heading: string; body: string };
@@ -45,6 +46,10 @@ export type Project = {
   body: string;
   /** Hidden projects keep their page (other pages can link to it) but are left out of the project list. */
   hidden: boolean;
+  /** Optional chapters. With these, the page is told one chapter at a time. */
+  chapters: Chapter[];
+  /** Slug of the project this page belongs under (the MakerLabs events). */
+  parent: string;
 };
 
 const DIR = path.join(process.cwd(), "content", "projects");
@@ -79,6 +84,8 @@ export function getProjects({ includeHidden = false } = {}): Project[] {
       links: data.links ?? [],
       body: content.trim(),
       hidden: data.hidden === true,
+      chapters: data.chapters ?? [],
+      parent: data.parent ?? "",
     };
   });
 

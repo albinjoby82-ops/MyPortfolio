@@ -1,17 +1,15 @@
 import Panel from "@/components/Panel";
 import ProjectList from "@/components/ProjectList";
-import ContactBand from "@/components/ContactBand";
 import { getProjects } from "@/lib/projects";
 import { site } from "@/content/site";
 
 export default function Home() {
   const projects = getProjects();
 
-
   return (
     <>
       {/* Hero */}
-      <section className="grid grid-cols-1 items-start gap-14 pb-13 pt-[70px] gutter lg:grid-cols-[1fr_400px]">
+      <section className="grid grid-cols-1 items-start gap-14 pb-13 pt-13 gutter lg:grid-cols-[1fr_400px]">
         <div>
           <span className="mb-6 inline-block -rotate-[1.2deg] rounded-[6px] bg-sun px-3 py-[6px] text-[13px] font-bold uppercase tracking-[0.06em] text-ink">
             {site.heroTag}
@@ -38,6 +36,12 @@ export default function Home() {
             >
               {site.secondaryCta.label}
             </a>
+            <a
+              href={site.resume.href}
+              className="rounded-[10px] border-2 border-ink bg-sun px-[26px] py-[14px] text-[16px] font-bold text-ink transition-colors duration-[120ms] hover:bg-ink hover:text-paper"
+            >
+              {site.resume.label}
+            </a>
           </div>
         </div>
 
@@ -47,8 +51,6 @@ export default function Home() {
       </section>
 
       <ProjectList projects={projects} />
-
-      <ContactBand />
     </>
   );
 }

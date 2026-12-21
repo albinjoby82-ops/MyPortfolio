@@ -1,0 +1,85 @@
+/* The shared chapter system: tab bar, chapter pages, contents list, footer.
+   Everything that has chapters uses this file, so they all look the same. */
+
+/* ---- Tab bar (sticks under the site nav) ---- */
+.chBar { position: sticky; top: calc(var(--nav-h) - 2px); z-index: 50; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 10px 44px 0; border-top: 2px solid #16181d; background: #e6e2d8; box-shadow: inset 0 -2px 0 #16181d; }
+.chBarLabel { flex: none; padding-bottom: 14px; font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #16181d; }
+.chTabs { position: relative; display: flex; align-items: flex-end; gap: 6px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.chTabs::-webkit-scrollbar { display: none; }
+.chTab { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 9px; border: 2px solid #16181d; border-radius: 12px 12px 0 0; font-weight: 800; font-size: 13px; color: #16181d; white-space: nowrap; filter: saturate(.75) brightness(.95); transition: padding 160ms, filter 160ms; }
+.chTab:hover { filter: none; }
+.chTab:focus-visible { outline-offset: -4px; }
+.chTab[data-active='true'] { padding-block: 12px; border-bottom-color: transparent; filter: none; }
+.chTabNo { display: flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 999px; background: #16181d; color: #fff; font-size: 10px; }
+.chTab[data-active='true'] .chTabNo { background: #d4451f; }
+
+/* ---- Chapter page ---- */
+.chStage { position: relative; perspective: 2400px; overflow: clip; }
+.chLeaf { position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transform-origin: left center; border-right: 2px solid #16181d; }
+.chPanel { padding-block: 60px 84px; }
+
+.chHead { margin-bottom: 56px; }
+.chHeadTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 60px; padding-bottom: 28px; border-bottom: 2px solid #16181d; }
+.chHead h2 { max-width: 20ch; margin: 24px 0 0; font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; line-height: .95; letter-spacing: -.05em; text-wrap: balance; outline-offset: 8px; }
+.chHead h2:focus:not(:focus-visible) { outline: none; }
+.chKicker { display: inline-block; border: 2px solid #16181d; border-radius: 7px; padding: 8px 12px; background: #fff; color: #16181d; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; box-shadow: 4px 4px 0 #16181d; }
+.chStatus { display: inline-block; margin-left: 16px; border: 2px solid #16181d; border-radius: 999px; padding: 6px 12px; background: #f5c63c; color: #16181d; font-size: 11px; font-weight: 800; }
+.chNumeral { flex: none; font-family: var(--font-display); font-size: clamp(80px, 11vw, 160px); font-weight: 800; line-height: .75; letter-spacing: -.06em; color: #16181d; }
+.chCopy { margin-top: 32px; columns: 2; column-gap: 64px; color: #302d27; font-size: 16.5px; font-weight: 500; line-height: 1.65; }
+.chCopy > * { break-inside: avoid; }
+.chCopy p { margin: 0 0 18px; text-wrap: pretty; }
+
+/* ---- Previous / next ---- */
+.chFoot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 16px; padding-block: 26px; border-top: 2px solid #16181d; background: #e6e2d8; }
+.chFootBtn { display: flex; flex-direction: column; gap: 4px; padding: 14px 22px; border: 2px solid #16181d; border-radius: 14px; background: #fff; color: #16181d; box-shadow: 4px 4px 0 #16181d; transition: transform 120ms, box-shadow 120ms; }
+.chFootBtn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #16181d; }
+.chFootNext { margin-left: auto; background: #f5c63c; text-align: right; }
+.chFootBtn span { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.chFootBtn b { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+
+/* ---- "In this project" ---- */
+.chContents { overflow: hidden; border: 2px solid #16181d; border-radius: 14px; background: #fff; }
+.chContents ol { margin: 0; padding: 0; list-style: none; }
+.chContents li + li { border-top: 1px solid #d8d3c6; }
+.chContentsGroup { display: block; padding: 8px 16px; background: #f1ede2; border-bottom: 1px solid #d8d3c6; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #3b3931; }
+.chContents a { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: baseline; padding: 11px 16px; color: #16181d; transition: background-color 120ms; }
+.chContents a:hover { background: #f5c63c; }
+.chContents a:focus-visible { outline-offset: -3px; }
+.chContentsNo { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: #a8330f; }
+.chContents b { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.chContents small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #5d5a50; }
+.chContents a:hover small { color: #16181d; }
+.chContentsArrow { font-weight: 700; }
+
+/* ---- Write-up rows ---- */
+.psRows { display: grid; }
+.psRows > * + .psRow { margin-top: 36px; padding-top: 32px; border-top: 2px solid rgba(22, 24, 29, .18); }
+.psRow { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 14px 64px; }
+.psRow > h2, .psRow > h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.psRow > div > :last-child { margin-bottom: 0; }
+/* Darker text where the page behind it is a colour. */
+.chPanel .psRow p, .chPanel .psRow li { color: #302d27; }
+/* Rows that follow a demo inside the same chapter. */
+.psAfter { margin-top: 72px; padding-top: 40px; border-top: 2px solid #16181d; }
+
+/* The tabs need the whole bar on laptops; the page title is right above. */
+@media (max-width: 1420px) {
+  .chBarLabel { display: none; }
+}
+@media (max-width: 1000px) {
+  .chCopy { columns: 1; }
+  .psRow { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .chBar { padding: 8px 0 0; }
+  .chTabs { padding-inline: 20px; }
+  .chPanel { padding-block: 40px 56px; }
+  .chHead { margin-bottom: 40px; }
+  .chHeadTop { padding-bottom: 20px; }
+  .chNumeral { display: none; }
+  .chStatus { margin: 14px 0 0; display: table; }
+  .chFoot { flex-wrap: nowrap; gap: 12px; }
+  .chFootBtn { flex: 0 1 auto; padding: 12px 14px; }
+  .chFootBtn span { font-size: 10px; letter-spacing: .06em; }
+  .chFootBtn b { font-size: 17px; }
+}

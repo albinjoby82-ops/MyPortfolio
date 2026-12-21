@@ -29,6 +29,9 @@ export const site = {
 
   resume: { label: "Résumé ↓", href: "/albin-joby-cv.pdf" },
 
+  /** Side project linked from the nav. */
+  forgeire: { label: "ForgÉire ↗", note: "Top secret · in progress", href: "https://forgeire.org/" },
+
   /** Nav button. */
   linkedin: { label: "LinkedIn ↗", href: "https://www.linkedin.com/in/albin-andrews-joby-94a045404/" },
 
