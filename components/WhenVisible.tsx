@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * Mounts its children the first time they scroll (or a chapter opens) into
- * view. Used for the WebGL viewers, which need a real size to start with and
- * shouldn't load for someone who never opens their chapter.
+ * Mounts its children the first time they scroll into view. Used for the WebGL viewers, which need a real size to start with and
+ * shouldn't load for someone who never gets that far.
  */
 export default function WhenVisible({
   children,

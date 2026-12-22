@@ -20,8 +20,9 @@ export default function ChapterHead({
           <span className="chKicker">
             Chapter {chapter.no} · {chapter.label}
           </span>
+          {chapter.when && <span className="chWhen">{chapter.when}</span>}
           {status && <span className="chStatus">{status}</span>}
-          <h2 tabIndex={-1}>{title}</h2>
+          <h2>{title}</h2>
         </div>
         <span className="chNumeral" aria-hidden="true">
           {chapter.no}

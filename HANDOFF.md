@@ -68,10 +68,13 @@ One system, used by every page. Extend it; don't add a second one.
 - **Project header:** story and hero on the left; "The numbers" and the
   chapter list on the right. Same grid for every project.
 - **Chapters:** listed in a project's frontmatter (`chapters:`). They drive the
-  list in the header, the sticky tabs, the previous/next buttons and the chips on
-  the home page's lead card. Only one chapter shows at a time, but all are in the
-  HTML. Each has a URL (`/projects/gaelforce-ucd#recruiting`); don't rename an
-  `id` once it has been shared. Old `#ch3`-style links still resolve.
+  list in the header, the sticky tabs and the chips on the home page's lead card.
+  **Every chapter is visible, one after another down the page.** The tabs only jump and show where you are. An earlier version
+  showed one chapter at a time; Albin rejected it because it hid too much and
+  broke up the GaelForce story, so don't bring that back. Each chapter has a URL
+  (`/projects/gaelforce-ucd#recruiting`); don't rename an `id` once it has been
+  shared. Old `#ch3`-style links still resolve.
+- **`when:`** (optional) dates a chapter. Use only dates the page itself states.
 - **A chapter's body** is either a component registered in `CHAPTERS` in
   `app/projects/[slug]/page.tsx`, `##` sections of the MDX body named in
   `sections:`, or both. The build fails if a chapter names a missing heading or a

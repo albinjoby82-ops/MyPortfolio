@@ -6,6 +6,8 @@ export type Chapter = {
   label: string;
   /** One line for the "In this project" list. */
   summary: string;
+  /** When it happened, in the page's own words: "April 2026". */
+  when?: string;
   /** Chapter headline. Only needed when the chapter has no custom component. */
   title?: string;
   /** Page colour, also the tab colour. */
@@ -25,6 +27,7 @@ export type ChapterMeta = {
   no: string;
   label: string;
   summary: string;
+  when?: string;
   bg: string;
   group?: string;
   href?: string;
@@ -44,6 +47,7 @@ export function chapterMeta(chapters: Chapter[]): ChapterMeta[] {
     no: c.href && mixed ? "→" : String(i + 1).padStart(2, "0"),
     label: c.label,
     summary: c.summary,
+    when: c.when,
     bg: c.bg ?? PAPERS[i % 2],
     group: c.group,
     href: c.href,

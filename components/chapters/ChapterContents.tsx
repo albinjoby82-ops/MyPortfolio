@@ -28,6 +28,7 @@ export default function ChapterContents({
               <ChapterLink chapter={c}>
                 <span className="chContentsNo">{c.no}</span>
                 <span>
+                  {c.when && <em>{c.when}</em>}
                   <b>{c.label}</b>
                   <small>{c.summary}</small>
                 </span>

@@ -13,15 +13,14 @@
 .chTabNo { display: flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 999px; background: #16181d; color: #fff; font-size: 10px; }
 .chTab[data-active='true'] .chTabNo { background: #d4451f; }
 
-/* ---- Chapter page ---- */
-.chStage { position: relative; perspective: 2400px; overflow: clip; }
-.chLeaf { position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transform-origin: left center; border-right: 2px solid #16181d; }
-.chPanel { padding-block: 60px 84px; }
+/* ---- Chapters, one after another ---- */
+.chStage { overflow-x: clip; }
+.chPanel { padding-block: 72px 96px; scroll-margin-top: -4px; } /* on top of the page's scroll-padding, so a jump lands flush under the bar */
+.chPanel + .chPanel { border-top: 2px solid #16181d; }
 
 .chHead { margin-bottom: 56px; }
 .chHeadTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 60px; padding-bottom: 28px; border-bottom: 2px solid #16181d; }
-.chHead h2 { max-width: 20ch; margin: 24px 0 0; font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; line-height: .95; letter-spacing: -.05em; text-wrap: balance; outline-offset: 8px; }
-.chHead h2:focus:not(:focus-visible) { outline: none; }
+.chHead h2 { max-width: 20ch; margin: 24px 0 0; font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; line-height: .95; letter-spacing: -.05em; text-wrap: balance; }
 .chKicker { display: inline-block; border: 2px solid #16181d; border-radius: 7px; padding: 8px 12px; background: #fff; color: #16181d; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; box-shadow: 4px 4px 0 #16181d; }
 .chStatus { display: inline-block; margin-left: 16px; border: 2px solid #16181d; border-radius: 999px; padding: 6px 12px; background: #f5c63c; color: #16181d; font-size: 11px; font-weight: 800; }
 .chNumeral { flex: none; font-family: var(--font-display); font-size: clamp(80px, 11vw, 160px); font-weight: 800; line-height: .75; letter-spacing: -.06em; color: #16181d; }
@@ -29,7 +28,17 @@
 .chCopy > * { break-inside: avoid; }
 .chCopy p { margin: 0 0 18px; text-wrap: pretty; }
 
-/* ---- Previous / next ---- */
+.chWhen { display: inline-block; margin-left: 16px; font-size: 14px; font-weight: 800; color: #16181d; }
+
+/* ---- Where the story continues on another page ---- */
+.chNext { padding-block: 30px; border-top: 2px solid #16181d; background: #e6e2d8; }
+.chNextCard { display: grid; gap: 6px; padding: 24px 28px; border: 2px solid #16181d; border-radius: 16px; color: #16181d; box-shadow: 4px 4px 0 #16181d; transition: transform 120ms, box-shadow 120ms; }
+.chNextCard:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #16181d; }
+.chNextCard span { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.chNextCard b { font-family: var(--font-display); font-size: clamp(26px, 3vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+.chNextCard small { font-size: 16px; font-weight: 500; }
+
+/* ---- Previous / next (page families) ---- */
 .chFoot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: stretch; gap: 16px; padding-block: 26px; border-top: 2px solid #16181d; background: #e6e2d8; }
 .chFootBtn { display: flex; flex-direction: column; gap: 4px; padding: 14px 22px; border: 2px solid #16181d; border-radius: 14px; background: #fff; color: #16181d; box-shadow: 4px 4px 0 #16181d; transition: transform 120ms, box-shadow 120ms; }
 .chFootBtn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #16181d; }
@@ -49,6 +58,8 @@
 .chContents b { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
 .chContents small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #5d5a50; }
 .chContents a:hover small { color: #16181d; }
+.chContents em { display: block; font-style: normal; font-size: 12px; font-weight: 800; color: #a8330f; }
+.chContents a:hover em { color: #16181d; }
 .chContentsArrow { font-weight: 700; }
 
 /* ---- Write-up rows ---- */
@@ -73,11 +84,11 @@
 @media (max-width: 760px) {
   .chBar { padding: 8px 0 0; }
   .chTabs { padding-inline: 20px; }
-  .chPanel { padding-block: 40px 56px; }
+  .chPanel { padding-block: 44px 60px; scroll-margin-top: -14px; }
   .chHead { margin-bottom: 40px; }
   .chHeadTop { padding-bottom: 20px; }
   .chNumeral { display: none; }
-  .chStatus { margin: 14px 0 0; display: table; }
+  .chStatus, .chWhen { margin: 14px 0 0; display: table; }
   .chFoot { flex-wrap: nowrap; gap: 12px; }
   .chFootBtn { flex: 0 1 auto; padding: 12px 14px; }
   .chFootBtn span { font-size: 10px; letter-spacing: .06em; }

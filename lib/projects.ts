@@ -46,7 +46,7 @@ export type Project = {
   body: string;
   /** Hidden projects keep their page (other pages can link to it) but are left out of the project list. */
   hidden: boolean;
-  /** Optional chapters. With these, the page is told one chapter at a time. */
+  /** Optional chapters. With these, the page is one long story with a bar to jump around it. */
   chapters: Chapter[];
   /** Slug of the project this page belongs under (the MakerLabs events). */
   parent: string;
