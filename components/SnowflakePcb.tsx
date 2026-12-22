@@ -1,4 +1,6 @@
 import './GaelForceOdomPod.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 
 const IMG = '/projects/pcb/snowflake';
 const REPO =
@@ -21,11 +23,10 @@ function Figure({
   );
 }
 
-export default function SnowflakePcb() {
+export default function SnowflakePcb({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section className="odomPod gutter" aria-label="Snowflake PCB">
-      <div className="odomInner">
-        <div className="odomCopy odomWide">
+    <div className="odomInner" id="project-2">
+        <ChapterHead chapter={chapter} title="A snowflake you can solder as a beginner.">
           <p>
             A super simple snowflake-shaped PCB, designed in KiCad. It runs
             from 5 V and has six 3 mm through-hole LEDs, each with its own
@@ -38,7 +39,7 @@ export default function SnowflakePcb() {
               Design files &amp; write-up on GitHub ↗
             </a>
           </div>
-        </div>
+        </ChapterHead>
 
         <div className="odomGrid2">
           <Figure
@@ -58,7 +59,6 @@ export default function SnowflakePcb() {
           alt="The snowflake schematic: six LEDs, each in series with its own resistor, between 5 V and ground"
           caption="The schematic."
         />
-      </div>
-    </section>
+    </div>
   );
 }

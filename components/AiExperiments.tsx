@@ -1,5 +1,7 @@
 import Link from "next/link";
 import "./AiExperiments.css";
+import ChapterHead from "./chapters/ChapterHead";
+import type { ChapterMeta } from "@/lib/chapters";
 import {
   cad,
   commits,
@@ -113,11 +115,12 @@ function CommitChart() {
   );
 }
 
-export default function AiExperiments() {
+/* One component per chapter. */
+
+export function AiShortVersion({ chapter }: { chapter: ChapterMeta }) {
   return (
     <div className="aiPage">
-      {/* ---- The short version ---- */}
-      <section className="aiSection gutter">
+      <ChapterHead chapter={chapter} title="I keep handing AI harder jobs to see where it breaks." />
         <div className="aiIntro">
           <div>
             <blockquote className="aiQuote">
@@ -134,11 +137,14 @@ export default function AiExperiments() {
           </div>
           <CommitChart />
         </div>
-      </section>
+    </div>
+  );
+}
 
-      {/* ---- Timeline ---- */}
-      <section className="aiSection gutter">
-        <h2 className="aiH2">Each test, in order</h2>
+export function AiTests({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="aiPage">
+      <ChapterHead chapter={chapter} title="Every test, and what it showed me." />
         <ol className="aiTimeline">
           {timeline.map((t) => (
             <li key={t.title} className="aiStop">
@@ -182,17 +188,17 @@ export default function AiExperiments() {
             </li>
           ))}
         </ol>
-      </section>
+    </div>
+  );
+}
 
-      {/* ---- Study sites: a staircase, each step checked harder ---- */}
-      <section id="study-sites" className="aiSection aiGroundSand gutter">
-        <div className="aiHeadRow">
-          <h2 className="aiH2">{studySites.heading}</h2>
-          <div>
-            <p className="aiCopy">{studySites.lede}</p>
+export function AiStudySites({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="aiPage">
+      <ChapterHead chapter={chapter} title={studySites.heading}>
+            <p>{studySites.lede}</p>
             <Chips links={[studySites.moreLink]} />
-          </div>
-        </div>
+      </ChapterHead>
         <ol className="aiStairs">
           {studySites.steps.map((s, i) => (
             <li key={s.name} className="aiStair" style={{ marginTop: `${(3 - i) * 28}px` }}>
@@ -208,17 +214,17 @@ export default function AiExperiments() {
           ))}
         </ol>
         <p className="aiClosing">{studySites.closing}</p>
-      </section>
+    </div>
+  );
+}
 
-      {/* ---- Skills ---- */}
-      <section id="skills" className="aiSection gutter">
-        <div className="aiHeadRow">
-          <h2 className="aiH2">{skills.heading}</h2>
-          <div>
-            <p className="aiCopy">{skills.lede}</p>
+export function AiSkills({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="aiPage">
+      <ChapterHead chapter={chapter} title={skills.heading}>
+            <p>{skills.lede}</p>
             <Chips links={skills.links} />
-          </div>
-        </div>
+      </ChapterHead>
         <div className="aiSkillGroups">
           {skills.groups.map((g) => (
             <div key={g.name} className="aiSkillGroup">
@@ -247,14 +253,15 @@ export default function AiExperiments() {
             </article>
           ))}
         </div>
-      </section>
+    </div>
+  );
+}
 
-      {/* ---- CAD ---- */}
-      <section id="cad" className="aiSection aiGroundBlue gutter">
-        <div className="aiHeadRow">
-          <h2 className="aiH2">{cad.heading}</h2>
-          <div>
-            <p className="aiCopy aiCopyInk">{cad.lede}</p>
+export function AiCad({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="aiPage">
+      <ChapterHead chapter={chapter} title={cad.heading}>
+            <p>{cad.lede}</p>
             <div className="aiFacts">
               {cad.facts.map((f) => (
                 <div key={f.label}>
@@ -263,10 +270,9 @@ export default function AiExperiments() {
                 </div>
               ))}
             </div>
-            <p className="aiCopy aiCopyInk">{cad.archiveNote}</p>
+            <p>{cad.archiveNote}</p>
             <Chips links={[cad.moreLink]} />
-          </div>
-        </div>
+      </ChapterHead>
 
         <div className="aiGap">
           <h3>{cad.gap.title}</h3>
@@ -301,11 +307,14 @@ export default function AiExperiments() {
             </figure>
           ))}
         </div>
-      </section>
+    </div>
+  );
+}
 
-      {/* ---- Failures ---- */}
-      <section className="aiSection gutter">
-        <h2 className="aiH2">{failures.heading}</h2>
+export function AiLessons({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="aiPage">
+      <ChapterHead chapter={chapter} title={failures.heading} />
         <div className="aiFails" role="table" aria-label={failures.heading}>
           <div className="aiFailHead" role="row">
             <span role="columnheader">What went wrong</span>
@@ -323,22 +332,19 @@ export default function AiExperiments() {
           ))}
         </div>
         <p className="aiClosing">{failures.closing}</p>
-      </section>
 
-      {/* ---- Rules ---- */}
-      <section className="aiSection aiGroundInk gutter">
-        <h2 className="aiH2">{rules.heading}</h2>
+        <div className="aiRulesBlock aiGroundInk">
+        <h3 className="aiH2">{rules.heading}</h3>
         <ol className="aiRules">
           {rules.items.map((r, i) => (
             <li key={r.title}>
               <span className="aiRuleNo">{i + 1}</span>
-              <h3>{r.title}</h3>
+              <h4>{r.title}</h4>
               <p>{r.body}</p>
             </li>
           ))}
         </ol>
-      </section>
-
+        </div>
     </div>
   );
 }

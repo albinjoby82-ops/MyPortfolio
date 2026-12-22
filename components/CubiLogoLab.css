@@ -895,9 +895,8 @@
 }
 
 /* Portfolio shell around the converter controls copied above. */
-.cubiLogoShowcase{display:grid;grid-template-columns:minmax(260px,350px) minmax(580px,790px);justify-content:center;align-items:center;gap:clamp(34px,4vw,58px);padding-block:70px 76px;border-top:1px solid #d8d3c6;background:#fbf8f1}
-.cubiLogoStory h2{max-width:10ch;margin:0;color:#16181d;font-family:var(--font-bricolage),sans-serif;font-size:clamp(38px,4.2vw,58px);font-weight:800;letter-spacing:-.055em;line-height:.92}
-.cubiLogoStory>p{max-width:48ch;margin:22px 0 0;color:#4a473e;font-size:15.5px;font-weight:520;line-height:1.62}
+.cubiLogoShowcase{display:grid;grid-template-columns:minmax(260px,420px) minmax(580px,820px);justify-content:space-between;align-items:center;gap:clamp(34px,4vw,58px);}
+.cubiLogoStory>p{max-width:48ch;margin:0 0 18px;color:#4a473e;font-size:15.5px;font-weight:520;line-height:1.62}
 .cubiLogoPipeline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:27px;color:#16181d;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .cubiLogoPipeline span{padding:7px 9px;border:1px solid #cbc5b7;border-radius:6px;background:#fff}.cubiLogoPipeline i{color:#d4451f;font-style:normal}
 .cubiSite.cubiLogoLab{min-height:0;overflow:hidden;border:2px solid #16181d;border-radius:18px;background:#fff;box-shadow:6px 6px 0 #16181d;font-size:16px}
@@ -918,5 +917,5 @@
 .cubiLogoPresets img{width:34px;height:28px;object-fit:contain}.cubiLogoPresets span{overflow:hidden;max-width:100%;font-size:9px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
 .cubiLogoDrop.cubiLogoLabUpload{position:relative;min-height:86px;border-color:rgba(212,59,47,.35);background:rgba(212,59,47,.065);color:#b62b21}.cubiLogoDrop.cubiLogoLabUpload:hover{border-color:#d43b2f}
 .cubiLogoLabStatus{display:flex;align-items:center;gap:8px;padding-top:3px;color:#68645c;font-size:10px;font-weight:650;line-height:1.4}.cubiLogoStatusDot{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#24a35a;box-shadow:0 0 0 3px rgba(36,163,90,.13)}
-@media(max-width:1120px){.cubiLogoShowcase{grid-template-columns:1fr;justify-items:center}.cubiLogoStory,.cubiLogoLab{width:min(790px,100%)}.cubiLogoStory h2{max-width:14ch}}
-@media(max-width:760px){.cubiLogoShowcase{padding-block:54px 60px}.cubiLogoLabBody{grid-template-columns:1fr}.cubiLogoProductStage{border-right:0;border-bottom:1px solid #e2dfd7}.cubiLogoProductStage .tapBoard2Viewer,.cubiLogoViewerLoading{height:420px;min-height:420px}.cubiLogoLabTabs span{font-size:0}.cubiLogoLabTabs b{font-size:9px}}
+@media(max-width:1120px){.cubiLogoShowcase{grid-template-columns:1fr;justify-items:center}.cubiLogoStory,.cubiLogoLab{width:min(790px,100%)}}
+@media(max-width:760px){.cubiLogoLabBody{grid-template-columns:1fr}.cubiLogoProductStage{border-right:0;border-bottom:1px solid #e2dfd7}.cubiLogoProductStage .tapBoard2Viewer,.cubiLogoViewerLoading{height:420px;min-height:420px}.cubiLogoLabTabs span{font-size:0}.cubiLogoLabTabs b{font-size:9px}}

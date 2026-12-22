@@ -27,7 +27,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
     <>
       <div
         id="projects"
-        className="flex scroll-mt-8 flex-wrap items-baseline justify-between gap-4 border-t-2 border-ink pb-6 pt-5 gutter"
+        className="flex scroll-mt-[var(--nav-h)] flex-wrap items-baseline justify-between gap-4 border-t-2 border-ink pb-6 pt-5 gutter"
       >
         <h2 className="eyebrow">
           {projects.length} things I&rsquo;ve made
@@ -49,19 +49,22 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                 className={
                   active
                     ? "rounded-full bg-ink px-[14px] py-[6px] text-paper"
-                    : "rounded-full border border-hairline px-[14px] py-[6px] text-sub-text transition-colors duration-[120ms] hover:border-ink"
+                    : "cursor-pointer rounded-full border border-hairline px-[14px] py-[6px] text-sub-text transition-colors duration-[120ms] hover:border-ink"
                 }
               >
-                {c}
+                {c}{" "}
+                <span className="opacity-60">
+                  {c === "All" ? projects.length : projects.filter((p) => p.kind === c).length}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <div className="flex flex-col gap-[18px] pb-14 gutter">
-        {visible.map((p) => (
-          <ProjectRow key={p.slug} project={p} />
+      <div className="grid grid-cols-1 gap-[22px] pb-16 gutter md:grid-cols-2">
+        {visible.map((p, i) => (
+          <ProjectRow key={p.slug} project={p} lead={i === 0} />
         ))}
       </div>
     </>

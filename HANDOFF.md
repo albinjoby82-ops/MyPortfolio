@@ -1,7 +1,7 @@
 # Agent handoff
 
 Context for an agent picking up this project cold. Read this before touching
-anything. Last updated 4 Sep 2026.
+anything. Last updated 21 Dec 2026.
 
 ---
 
@@ -31,7 +31,7 @@ one file in a folder" over short-term convenience. Do not undo that.
 | Content | Markdown + YAML frontmatter in `content/projects/*.mdx` |
 | Markdown rendering | `react-markdown` + `remark-gfm`, in a server component |
 | Interactive 3D | Three.js, React Three Fiber, Drei |
-| Fonts | `next/font/google` — Bricolage Grotesque, Public Sans |
+| Fonts | `next/font/local` — Bricolage Grotesque, Public Sans, files in `app/fonts/`. Do not go back to `next/font/google`: it downloads at build time and has broken the Cloudflare build |
 | Build | `output: 'export'` to static HTML in `out/` |
 | Hosting | Cloudflare Workers Static Assets via `wrangler.jsonc` |
 | Node | v24, npm v11 |
@@ -57,6 +57,33 @@ builds. That is **not** the site's content — the design is the deliverable, th
 words are not.
 
 ---
+
+## Navigation and layout (refreshed 21 Dec 2026)
+
+One system, used by every page. Extend it; don't add a second one.
+
+- **Site nav** (`Nav.tsx`): sticky. "Projects" opens a menu of every listed
+  project, fed from the MDX by `app/layout.tsx`. Contact is `#contact`, the dark
+  band that `layout.tsx` puts at the foot of every page.
+- **Project header:** story and hero on the left; "The numbers" and the
+  chapter list on the right. Same grid for every project.
+- **Chapters:** listed in a project's frontmatter (`chapters:`). They drive the
+  list in the header, the sticky tabs and the chips on the home page's lead card.
+  **Every chapter is visible, one after another down the page.** The tabs only jump and show where you are. An earlier version
+  showed one chapter at a time; Albin rejected it because it hid too much and
+  broke up the GaelForce story, so don't bring that back. Each chapter has a URL
+  (`/projects/gaelforce-ucd#recruiting`); don't rename an `id` once it has been
+  shared. Old `#ch3`-style links still resolve.
+- **`when:`** (optional) dates a chapter. Use only dates the page itself states.
+- **A chapter's body** is either a component registered in `CHAPTERS` in
+  `app/projects/[slug]/page.tsx`, `##` sections of the MDX body named in
+  `sections:`, or both. The build fails if a chapter names a missing heading or a
+  heading isn't in any chapter, so renaming one means renaming both.
+- **Page families:** MakerLabs' `chapters` are links (`href`), and its event
+  pages set `parent: makerlabs` to share its tabs.
+- **Voice for labels and headings:** like a build vlog. Labels are short story
+  beats ("No parts yet"), headlines say what happened. Only from facts already on
+  the page.
 
 ## Editorial rules — these are decisions, not oversights
 
@@ -105,25 +132,28 @@ tone ("a lot of failed prints"). Avoid corporate portfolio language.
 
 ```
 app/
-  layout.tsx              fonts, <Nav/>, the 1440px page shell
-  page.tsx                Home — hero, bench panel, project list, contact band
+  layout.tsx              fonts, <Nav/>, page shell, contact band
+  page.tsx                Home — hero, bench panel, project cards
   projects/[slug]/page.tsx  Detail — generateStaticParams over the MDX files
   timeline/page.tsx       Timeline
   not-found.tsx           404
   globals.css             ALL design tokens live here
 components/
-  Nav.tsx                 client (needs usePathname for active state)
+  Nav.tsx                 sticky nav + projects menu
+  ProjectPager.tsx        previous / all / next project
+  WhenVisible.tsx         mounts 3D viewers only once they are on screen
+  chapters/               the shared chapter system (tabs, book, contents, heads)
   Panel.tsx               shared by "On the bench" and "The numbers"
-  ProjectRow.tsx          one project card; whole row is one link
-  ProjectList.tsx         client — filter chips + rows
+  ProjectRow.tsx          one project card; `lead` is the wide first one
+  ProjectList.tsx         client — filter chips + card grid
   ContactBand.tsx         dark footer band
   Prose.tsx               long-form markdown renderer
   CubiPortal.tsx          original NFC tap interaction
   CubiLogoLab.tsx         live Claude/Bambu logo presets on real Cubi Base
   CubiColourLab.tsx       original Cubi board-colour selector + real model
   CubiWorkflow.tsx        customer journey from browser to printed order
-  GaleForceChapterOne.tsx VEX U introduction, video and pitch deck window
-  GaleForceChapterOne.css GaleForce Chapter 01 layout and media windows
+  GaelForceStory.tsx      GaelForce chapters: the idea, sponsorship
+  GaelForceStory.css      their layout and media windows
   CubiBaseViewer.tsx      portfolio adapter around copied Cubi runtime
   cubi-runtime/           source copied from the working Cubi app
   MicromouseReveal.tsx    Micromouse hero — reveal film, uncropped, + event line
@@ -205,9 +235,16 @@ notes:                    # exactly 2 reads best (2-up grid)
   - heading: "What went wrong"
     body: "Be specific. This card carries the page."
 photos: ["/projects/my-project/1.jpg"]   # square crops
+chapters:                 # optional — tells the page one chapter at a time
+  - id: first-print       # → /projects/my-project#first-print
+    label: The first print          # short tab label
+    title: "It fell off the bed."   # chapter headline
+    summary: "One line for the chapter list."
+    sections: ["What happened"]     # `##` headings from the body below
 ---
 
-Optional long-form markdown. Renders as a "The build" section.
+Optional long-form markdown. Each `##` section renders as a row, or inside the
+chapter that names it.
 ```
 
 Every section is conditional — empty arrays and missing bodies are skipped

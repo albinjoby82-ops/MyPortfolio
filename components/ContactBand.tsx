@@ -4,7 +4,7 @@ export default function ContactBand() {
   const { heading, lede, links } = site.contact;
 
   return (
-    <div className="grid grid-cols-1 items-center gap-14 bg-ink py-14 gutter lg:grid-cols-2">
+    <footer id="contact" className="grid grid-cols-1 items-center gap-10 bg-ink py-14 gutter lg:grid-cols-2">
       <div>
         <h2 className="text-[clamp(32px,5vw,46px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-paper">
           {heading}
@@ -31,6 +31,6 @@ export default function ContactBand() {
           </a>
         ))}
       </div>
-    </div>
+    </footer>
   );
 }

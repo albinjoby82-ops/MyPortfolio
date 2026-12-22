@@ -1,4 +1,6 @@
 import './CubiWorkflow.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 
 const WORKFLOW = [
   {
@@ -43,18 +45,16 @@ const WORKFLOW = [
   },
 ];
 
-export default function CubiWorkflow() {
+export default function CubiWorkflow({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section className="cubiWorkflow gutter" aria-labelledby="cubi-workflow-title">
-      <div className="cubiWorkflowHead">
-        <span className="cubiPortfolioKicker">04 · Customer workflow</span>
-        <h2 id="cubi-workflow-title">One order, from idea to finished Cubi.</h2>
+    <>
+      <ChapterHead chapter={chapter} title="One order, from idea to finished Cubi.">
         <p>
           The customer experiences one continuous flow. Underneath it, the
           browser, Cloudflare, Stripe, Firebase and my production tools each
           take responsibility for a different part of the order.
         </p>
-      </div>
+      </ChapterHead>
 
       <ol className="cubiWorkflowTimeline">
         {WORKFLOW.map((step, index) => (
@@ -70,6 +70,6 @@ export default function CubiWorkflow() {
           </li>
         ))}
       </ol>
-    </section>
+    </>
   );
 }

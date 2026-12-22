@@ -7,15 +7,14 @@
   --ai-series-other: #2b8cc4;
 }
 
-.aiSection {
-  padding-block: 64px;
-  border-top: 2px solid var(--color-ink);
-  scroll-margin-top: 16px;
+.aiGroundInk { background: var(--color-ink); }
+
+.aiRulesBlock {
+  margin-top: 56px;
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 16px;
 }
 
-.aiGroundSand { background: #e4ddcc; }
-.aiGroundBlue { background: #c6e4f5; }
-.aiGroundInk { background: var(--color-ink); }
 
 .aiH2 {
   max-width: 16ch;
@@ -35,16 +34,6 @@
 
 .aiCopy p + p { margin-top: 12px; }
 .aiCopyInk { color: var(--color-ink); }
-
-.aiHeadRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 24px 64px;
-  align-items: start;
-  margin-bottom: 44px;
-}
-
-.aiHeadRow:last-child { margin-bottom: 0; }
 
 .aiClosing {
   margin-top: 36px;
@@ -758,7 +747,7 @@
   line-height: 1;
 }
 
-.aiRules h3 {
+.aiRules h4 {
   margin: 8px 0 6px;
   color: var(--color-paper);
   font-size: 23px;
@@ -787,7 +776,6 @@
 
 @media (max-width: 900px) {
   .aiIntro,
-  .aiHeadRow { grid-template-columns: minmax(0, 1fr); }
 
   .aiCard { grid-template-columns: minmax(0, 1fr); }
 
@@ -800,7 +788,6 @@
 }
 
 @media (max-width: 760px) {
-  .aiSection { padding-block: 48px; }
 
   .aiStop {
     grid-template-columns: minmax(0, 1fr);

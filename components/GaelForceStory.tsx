@@ -1,4 +1,6 @@
-import './GaleForceChapterOne.css';
+import './GaelForceStory.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 import SponsorPhotoWindow, { type SponsorPhoto } from './SponsorPhotoWindow';
 
 const VIDEO_ID = '68NxYIAzbkY';
@@ -16,17 +18,11 @@ const SPONSORSHIP_PHOTOS: SponsorPhoto[] = [
   },
 ];
 
-export default function GaleForceChapterOne() {
+/** GaelForce chapter: why the team exists, and the first pitch. */
+export function GaelForceIdea({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section className="galeForceChapterOne gutter" aria-labelledby="galeforce-chapter-one-title">
-      <div className="galeForceChapterIntro">
-        <div>
-          <span className="galeForceKicker">01 · The idea</span>
-          <h2 id="galeforce-chapter-one-title">
-            We started GaelForce because Ireland had no VEX U team.
-          </h2>
-        </div>
-        <div className="galeForceChapterCopy">
+    <>
+      <ChapterHead chapter={chapter} title="Ireland had no VEX U team. So we started one.">
           <p>
             In April 2026, me and a few friends decided to try something that
             did not exist yet: build Ireland&apos;s first VEX U robotics team and
@@ -47,8 +43,7 @@ export default function GaleForceChapterOne() {
             coordination and making sure the team has what it needs to reach
             the competition.
           </p>
-        </div>
-      </div>
+      </ChapterHead>
 
       <div className="galeForceVexBlock">
         <div className="galeForceVexCopy">
@@ -126,14 +121,15 @@ export default function GaleForceChapterOne() {
           />
         </div>
       </div>
+    </>
+  );
+}
 
-      <div className="galeForceSponsorshipBlock">
-        <div className="galeForceSponsorshipHeading">
-          <div>
-            <span className="galeForceKicker">02 · Sponsorships</span>
-            <h3>Official backing gave us momentum. Sponsorship made the build possible.</h3>
-          </div>
-          <div className="galeForceSponsorshipCopy">
+/** GaelForce chapter: paying for it. */
+export function GaelForceSponsorship({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <>
+      <ChapterHead chapter={chapter} title="The school said yes. Now we had to pay for it.">
             <p>
               Once GaelForce was officially backed by UCD&apos;s School of
               Electrical and Electronic Engineering, we got straight to work
@@ -161,8 +157,7 @@ export default function GaleForceChapterOne() {
             >
               See GaelForce&apos;s current sponsors ↗
             </a>
-          </div>
-        </div>
+      </ChapterHead>
 
         <div className="galeForceSponsorNames" aria-label="3D-printing sponsors I secured">
           <span>Personally secured before semester</span>
@@ -196,7 +191,6 @@ export default function GaleForceChapterOne() {
             loading="lazy"
           />
         </div>
-      </div>
-    </section>
+    </>
   );
 }

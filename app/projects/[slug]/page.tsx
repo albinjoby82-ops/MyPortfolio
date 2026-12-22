@@ -1,29 +1,104 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Panel from "@/components/Panel";
 import Prose from "@/components/Prose";
-import MicromouseChapters from "@/components/MicromouseChapters";
+import ProjectPager from "@/components/ProjectPager";
+import ChapterBar from "@/components/chapters/ChapterBar";
+import ChapterBook from "@/components/chapters/ChapterBook";
+import ChapterContents from "@/components/chapters/ChapterContents";
+import ChapterFoot from "@/components/chapters/ChapterFoot";
+import ChapterHead from "@/components/chapters/ChapterHead";
+import ProseSections from "@/components/chapters/ProseSections";
 import HeroFlipbook from "@/components/HeroFlipbook";
 import ProjectMedia from "@/components/ProjectMedia";
-import MakerLabsTabs, { MAKERLABS_TAB_SLUGS } from "@/components/MakerLabsTabs";
 import SocialPost from "@/components/SocialPost";
-import { getGallery, getVideos } from "@/lib/gallery";
 import CubiPortal from "@/components/CubiPortal";
 import CubiLogoLab from "@/components/CubiLogoLab";
 import CubiColourLab from "@/components/CubiColourLab";
 import CubiWorkflow from "@/components/CubiWorkflow";
-import GaleForceChapterOne from "@/components/GaleForceChapterOne";
+import { GaelForceIdea, GaelForceSponsorship } from "@/components/GaelForceStory";
 import GaelForceCommunity from "@/components/GaelForceCommunity";
 import GaelForcePrototyping from "@/components/GaelForcePrototyping";
-import GaelForceRecruiting from "@/components/GaelForceRecruiting";
-import GaelForceOdomPod from "@/components/GaelForceOdomPod";
+import { GaelForceField, GaelForceRecruiting } from "@/components/GaelForceRecruiting";
+import {
+  OdomBrainLink,
+  OdomBreadboard,
+  OdomDrivetrain,
+  OdomPcbV1,
+  OdomPcbV2,
+} from "@/components/GaelForceOdomPod";
+import SnowflakePcb from "@/components/SnowflakePcb";
 import RobotArmTesting from "@/components/RobotArmTesting";
-import PcbProjects from "@/components/PcbProjects";
-import AiExperiments from "@/components/AiExperiments";
-import { getProject, getProjects } from "@/lib/projects";
+import {
+  AiCad,
+  AiLessons,
+  AiShortVersion,
+  AiSkills,
+  AiStudySites,
+  AiTests,
+} from "@/components/AiExperiments";
+import {
+  MicromouseFive,
+  MicromouseFour,
+  MicromouseOne,
+  MicromouseThree,
+  MicromouseTwo,
+} from "@/components/MicromouseChapters";
+import { assignSections, chapterMeta, splitBody, type ChapterMeta } from "@/lib/chapters";
+import { getGallery, getVideos, type GalleryImage } from "@/lib/gallery";
+import { getProject, getProjects, type Project } from "@/lib/projects";
 import { site } from "@/content/site";
+
+/**
+ * Custom chapter bodies, by project slug and chapter id. The ids, labels and
+ * order live in each project's frontmatter. A chapter with no entry here is
+ * drawn from its `title` and `sections` in the MDX alone.
+ */
+const CHAPTERS: Record<string, Partial<Record<string, (c: ChapterMeta) => ReactNode>>> = {
+  "gaelforce-ucd": {
+    idea: (c) => <GaelForceIdea chapter={c} />,
+    sponsorship: (c) => <GaelForceSponsorship chapter={c} />,
+    "going-public": (c) => <GaelForceCommunity chapter={c} />,
+    prototyping: (c) => <GaelForcePrototyping chapter={c} />,
+    recruiting: (c) => <GaelForceRecruiting chapter={c} />,
+    field: (c) => <GaelForceField chapter={c} />,
+  },
+  "pcb-embedded-builds": {
+    breadboard: (c) => <OdomBreadboard chapter={c} />,
+    "pcb-v1": (c) => <OdomPcbV1 chapter={c} />,
+    "pcb-v2": (c) => <OdomPcbV2 chapter={c} />,
+    "brain-link": (c) => <OdomBrainLink chapter={c} />,
+    drivetrain: (c) => <OdomDrivetrain chapter={c} />,
+    snowflake: (c) => <SnowflakePcb chapter={c} />,
+  },
+  "serial-bus-robot-arm": {
+    testing: (c) => <RobotArmTesting chapter={c} />,
+  },
+  "dublin-micromouse-open": {
+    idea: (c) => <MicromouseOne chapter={c} />,
+    prep: (c) => <MicromouseTwo chapter={c} />,
+    "the-day": (c) => <MicromouseThree chapter={c} />,
+    aftermath: (c) => <MicromouseFour chapter={c} />,
+    credits: (c) => <MicromouseFive chapter={c} />,
+  },
+  cubi: {
+    "how-it-works": (c) => <CubiPortal chapter={c} />,
+    "logo-converter": (c) => <CubiLogoLab chapter={c} />,
+    product: (c) => <CubiColourLab chapter={c} />,
+    "order-to-print": (c) => <CubiWorkflow chapter={c} />,
+  },
+  "ai-experiments": {
+    "short-version": (c) => <AiShortVersion chapter={c} />,
+    "each-test": (c) => <AiTests chapter={c} />,
+    "study-sites": (c) => <AiStudySites chapter={c} />,
+    skills: (c) => <AiSkills chapter={c} />,
+    cad: (c) => <AiCad chapter={c} />,
+    lessons: (c) => <AiLessons chapter={c} />,
+  },
+};
 
 // Social posts shown at the top of an event page, under the intro.
 const TOP_POSTS: Record<string, { network: "instagram" | "linkedin"; url: string }[]> = {
@@ -64,6 +139,94 @@ const CARS_GO_BURR_ALTS = [
   "A blue car with red lights driving across the carpet",
   "A car on the race track, seen from the side",
 ];
+
+/** The project's main photo, video or cover, under its title. */
+function Hero({ project, gallery }: { project: Project; gallery: GalleryImage[] }) {
+  const { media } = project;
+  if (!media.src) return null;
+  const alt = media.caption ?? project.title;
+
+  return (
+    <div className="mt-8">
+      {project.slug === "cubi" ? (
+          <div className="grid overflow-hidden rounded-[16px] border-2 border-ink bg-[#111525] shadow-[var(--shadow-hard)] md:grid-cols-[46%_54%]">
+            <div className="relative min-h-[360px] overflow-hidden md:min-h-[500px]">
+              <img
+                src={project.media.src}
+                alt="Finished Cubi Base beside the Bambu Lab printer used to manufacture it"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <span className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-black/55 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                Built in Dublin
+              </span>
+            </div>
+
+            <div className="flex flex-col justify-between bg-sun p-7 text-ink md:p-8">
+              <div className="flex items-center justify-between border-b-2 border-ink/20 pb-5 text-[11px] font-extrabold uppercase tracking-[0.14em]">
+                <span>From pixels to plastic</span>
+                <span>2025 to Present</span>
+              </div>
+
+              <div className="py-9">
+                <p className="mb-5 text-[12px] font-extrabold uppercase tracking-[0.16em] text-ink/65">
+                  One connected workflow
+                </p>
+                <p className="font-display text-[clamp(38px,4.4vw,60px)] font-extrabold leading-[0.88] tracking-[-0.065em] text-ink">
+                  DESIGN IT.<br />PAY FOR IT.<br />PRINT IT.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 border-t-2 border-ink/20 pt-6">
+                {[
+                  ["01", "Upload"],
+                  ["02", "Customise"],
+                  ["03", "Manufacture"],
+                ].map(([no, label]) => (
+                  <div key={no} className="border-l-2 border-ink/20 pl-3 first:border-l-0 first:pl-0">
+                    <span className="block text-[11px] font-extrabold text-ink/55">{no}</span>
+                    <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.02em] sm:text-[12px]">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+      ) : media.type === "video" ? (
+        <video controls playsInline poster={media.poster} className="aspect-video w-full rounded-[16px] border-2 border-ink object-cover">
+          <source src={media.src} />
+        </video>
+      ) : media.portrait ? (
+        // Portrait photos sit beside a flipbook of the gallery instead of being blown up across the page.
+        <div className="grid grid-cols-1 items-start gap-7 sm:grid-cols-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={media.src}
+            alt={alt}
+            className="aspect-[4/5] w-full rounded-[16px] border-2 border-ink object-cover shadow-[var(--shadow-hard)]"
+            style={{ objectPosition: media.position }}
+          />
+          {gallery.length > 0 && (
+            <div className="min-w-0 [&_.hfb]:mt-0">
+              <HeroFlipbook pages={gallery} />
+            </div>
+          )}
+        </div>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={media.src}
+          alt={alt}
+          className="aspect-[16/9] w-full rounded-[16px] border-2 border-ink object-cover shadow-[var(--shadow-hard)]"
+          style={{ objectPosition: media.position, backgroundColor: project.tint }}
+        />
+      )}
+      {media.caption && (
+        <p className="mt-3 text-[13.5px] font-semibold text-[#6b675d]">{media.caption}</p>
+      )}
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return getProjects({ includeHidden: true }).map((p) => ({ slug: p.slug }));
@@ -122,26 +285,41 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  const hasSpecs = project.specs.length > 0;
   const gallery = getGallery(project.slug);
+  const listed = getProjects();
+
+  // MakerLabs and its events are one family: they share the parent's tabs.
+  const parent = project.parent ? getProject(project.parent) : undefined;
+  const chapters = chapterMeta((parent ?? project).chapters);
+  const isBook = chapters.some((c) => !c.href);
+  const isFamily = chapters.length > 0 && !isBook;
+  const sections = isBook ? assignSections(project.slug, project.chapters, project.body) : {};
+
+  const at = listed.findIndex((p) => p.slug === (parent ?? project).slug);
 
   return (
     <>
-      <section className="pb-9 pt-13 gutter">
-        <Link
-          href="/#projects"
-          className="mb-5 inline-block text-[13px] font-bold text-muted transition-colors duration-[120ms] hover:text-ink"
-        >
-          ← Back to projects
-        </Link>
+      <header className="projectHeader gutter">
+        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap gap-2 text-[13px] font-bold text-[#6b675d]">
+          <Link href="/#projects" className="transition-colors duration-[120ms] hover:text-ink">
+            ← All projects
+          </Link>
+          {parent && (
+            <>
+              <span aria-hidden="true">/</span>
+              <Link href={`/projects/${parent.slug}`} className="transition-colors duration-[120ms] hover:text-ink">
+                {parent.title}
+              </Link>
+            </>
+          )}
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-ink">{project.title}</span>
+        </nav>
 
-        <div
-          className={
-            "grid grid-cols-1 items-end gap-14 " +
-            (hasSpecs ? "lg:grid-cols-[1fr_380px]" : "")
-          }
-        >
-          <div>
+        {/* Every project opens the same way: the story on the left, the facts
+            and the contents list on the right. */}
+        <div className="projectHeaderGrid">
+          <div className="min-w-0">
             <div className="mb-[18px] flex flex-wrap items-center gap-[10px]">
               <span
                 className="inline-block rounded-[6px] px-3 py-[5px] text-[12px] font-bold uppercase tracking-[0.1em] text-ink"
@@ -160,12 +338,12 @@ export default async function ProjectPage({
               {project.title}
             </h1>
 
-            <p className="pretty mt-[22px] max-w-[56ch] text-[19px] leading-[1.6]">
+            <p className="pretty mt-[22px] max-w-[62ch] text-[18px] leading-[1.6]">
               {project.lede}
             </p>
 
             {project.links.length > 0 && (
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 {project.links.map((l, i) => (
                   <a
                     key={l.href}
@@ -173,10 +351,10 @@ export default async function ProjectPage({
                     target="_blank"
                     rel="noreferrer"
                     className={
-                      "rounded-[10px] px-[22px] py-3 text-[15px] font-bold transition-colors duration-[120ms] " +
+                      "rounded-[10px] border-2 px-[20px] py-[10px] text-[15px] font-bold transition-colors duration-[120ms] " +
                       (i === 0
-                        ? "bg-rust text-white hover:bg-rust-hover"
-                        : "border-2 border-ink text-ink hover:bg-ink hover:text-paper")
+                        ? "border-rust bg-rust text-white hover:border-rust-hover hover:bg-rust-hover"
+                        : "border-ink text-ink hover:bg-ink hover:text-paper")
                     }
                   >
                     {l.label} ↗
@@ -184,29 +362,51 @@ export default async function ProjectPage({
                 ))}
               </div>
             )}
+
+            <Hero project={project} gallery={gallery} />
           </div>
 
-          {hasSpecs && (
-            <Panel header="The numbers" rows={project.specs} rowGap={13} />
-          )}
+          <aside className="projectAside">
+            {project.specs.length > 0 && (
+              <Panel header="The numbers" rows={project.specs} rowGap={11} />
+            )}
+            {chapters.length > 0 && !parent && (
+              <ChapterContents
+                chapters={chapters}
+                header={isBook ? "The story, chapter by chapter" : "The events"}
+                active={isFamily ? project.slug : undefined}
+              />
+            )}
+          </aside>
         </div>
-      </section>
+      </header>
 
-      {project.slug === "dublin-micromouse-open" && (
-        <section className="pb-11 gutter">
-          <img
-            src="/projects/micromouse/cover.webp"
-            alt="The finished 16 × 16 maze laid out on the floor beneath the welcome slide"
-            className="aspect-[16/8] w-full rounded-[16px] border-2 border-ink object-cover object-[50%_55%] shadow-[var(--shadow-hard)]"
-          />
-        </section>
+      {isFamily && (
+        <ChapterBar label={(parent ?? project).title} chapters={chapters} active={project.slug} />
       )}
 
-      {MAKERLABS_TAB_SLUGS.includes(project.slug) && <MakerLabsTabs active={project.slug} />}
+      {isBook && (
+        <ChapterBook title={project.title} chapters={chapters}>
+          {project.chapters.map((raw, i) => {
+            if (raw.href) return null;
+            const custom = CHAPTERS[project.slug]?.[raw.id];
+            const own = sections[raw.id] ?? [];
+            return (
+              <div key={raw.id}>
+                {custom ? custom(chapters[i]) : <ChapterHead chapter={chapters[i]} title={raw.title ?? raw.label} />}
+                {own.length > 0 && (
+                  <div className={custom ? "psAfter" : undefined}>
+                    <ProseSections sections={own} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </ChapterBook>
+      )}
 
-      {/* Hero media — real video/image when supplied, tinted block until then. */}
       {TOP_POSTS[project.slug] && (
-        <section className="pb-11 gutter">
+        <section className="pt-13 gutter">
           <h2 className="eyebrow mb-[18px] block">From the day</h2>
           <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-3 [&_.socialWindow]:m-0">
             {TOP_POSTS[project.slug].map((p) => (
@@ -216,144 +416,18 @@ export default async function ProjectPage({
         </section>
       )}
 
-      {project.slug !== "dublin-micromouse-open" && !TOP_POSTS[project.slug] && (<section className="pb-11 gutter">
-        {project.slug === "cubi" && project.media.src ? (
-          <div className="grid overflow-hidden rounded-[16px] border-2 border-ink bg-[#111525] shadow-[var(--shadow-hard)] md:grid-cols-[44%_56%]">
-            <div className="relative min-h-[520px] overflow-hidden md:min-h-[650px]">
-              <img
-                src={project.media.src}
-                alt="Finished Cubi Base beside the Bambu Lab printer used to manufacture it"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <span className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-black/55 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                Built in Dublin
-              </span>
-            </div>
-
-            <div className="flex flex-col justify-between bg-sun p-8 text-ink md:p-12">
-              <div className="flex items-center justify-between border-b-2 border-ink/20 pb-5 text-[11px] font-extrabold uppercase tracking-[0.14em]">
-                <span>From pixels to plastic</span>
-                <span>2025 to Present</span>
-              </div>
-
-              <div className="py-12 md:py-16">
-                <p className="mb-5 text-[12px] font-extrabold uppercase tracking-[0.16em] text-ink/65">
-                  One connected workflow
-                </p>
-                <p className="font-display text-[clamp(42px,6vw,86px)] font-extrabold leading-[0.88] tracking-[-0.065em] text-ink">
-                  DESIGN IT.<br />PAY FOR IT.<br />PRINT IT.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-3 border-t-2 border-ink/20 pt-6">
-                {[
-                  ["01", "Upload"],
-                  ["02", "Customise"],
-                  ["03", "Manufacture"],
-                ].map(([no, label]) => (
-                  <div key={no} className="border-l-2 border-ink/20 pl-4 first:border-l-0 first:pl-0">
-                    <span className="block text-[11px] font-extrabold text-ink/55">{no}</span>
-                    <span className="mt-1 block text-[12px] font-bold uppercase tracking-[0.06em] md:text-[14px]">
-                      {label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : project.media.src && project.media.type === "video" ? (
-          <video
-            controls
-            playsInline
-            poster={project.media.poster}
-            className="aspect-[16/8] w-full rounded-[16px] border-2 border-ink object-cover"
-          >
-            <source src={project.media.src} />
-          </video>
-        ) : project.media.src && project.media.portrait ? (
-          // Portrait photos are shown as a 4:5 card instead of being blown up across the page.
-          // A project with a gallery folder gets a flipbook of those photos beside it.
-          <div className="flex flex-wrap items-start gap-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={project.media.src}
-              alt={project.title}
-              className="aspect-[4/5] w-full max-w-[440px] rounded-[16px] border-2 border-ink object-cover shadow-[var(--shadow-hard)]"
-              style={{ objectPosition: project.media.position }}
-            />
-            {gallery.length > 0 && (
-              <div className="w-full max-w-[440px] [&_.hfb]:mt-0">
-                <HeroFlipbook pages={gallery} />
-              </div>
-            )}
-          </div>
-        ) : (
-          <div
-            className="flex aspect-[16/8] items-center justify-center rounded-[16px] border-2 border-ink bg-cover bg-center"
-            style={{
-              backgroundColor: project.tint,
-              backgroundImage: project.media.src
-                ? `url(${project.media.src})`
-                : undefined,
-              backgroundPosition: project.media.position,
-            }}
-          >
-            {!project.media.src && project.media.type === "video" && (
-              <div className="flex h-[74px] w-[74px] items-center justify-center rounded-full bg-ink text-[22px] text-paper">
-                ▶
-              </div>
-            )}
-          </div>
-        )}
-
-        {project.media.caption && (
-          <p className="mt-[10px] text-[13.5px] font-semibold text-muted">
-            {project.media.caption}
-          </p>
-        )}
-      </section>)}
-
-      {project.slug === "ai-experiments" && <AiExperiments />}
-
-      {project.slug === "serial-bus-robot-arm" && <RobotArmTesting />}
-
-      {project.slug === "cubi" && <CubiPortal />}
-
-      {project.slug === "cubi" && <CubiLogoLab />}
-
-      {project.slug === "cubi" && <CubiColourLab />}
-
-      {project.slug === "cubi" && <CubiWorkflow />}
-
-      {project.slug === "gaelforce-ucd" && <GaleForceChapterOne />}
-
-      {project.slug === "gaelforce-ucd" && <GaelForceCommunity />}
-
-      {project.slug === "gaelforce-ucd" && <GaelForcePrototyping />}
-
-      {project.slug === "gaelforce-ucd" && <GaelForceRecruiting />}
-
-      {project.slug === "pcb-embedded-builds" && (
-        <PcbProjects odom={<GaelForceOdomPod />} />
-      )}
-
-      {/* Micromouse is told as a three-chapter book (copy lives in the
-          component; the MDX body is kept as the plain-text source). */}
-      {project.slug === "dublin-micromouse-open" && <MicromouseChapters />}
-
-      {project.body && project.slug !== "dublin-micromouse-open" && (
-        <section className="pb-14 gutter">
-          <h2 className="eyebrow mb-6 block">The build</h2>
+      {project.body && !isBook && (
+        <section className="py-13 gutter">
           {SIDE_FLIPBOOK.includes(project.slug) && gallery.length > 0 ? (
             // Event pages: the text sits beside a flipbook of the event's photos instead of leaving the right half empty.
             <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_440px]">
               <Prose>{project.body}</Prose>
-              <div className="w-full max-w-[440px] lg:sticky lg:top-8 [&_.hfb]:mt-0">
+              <div className="w-full max-w-[440px] lg:sticky lg:top-[150px] [&_.hfb]:mt-0">
                 <HeroFlipbook pages={gallery} />
               </div>
             </div>
           ) : (
-            <Prose>{project.body}</Prose>
+            <ProseSections sections={splitBody(project.body)} as="h2" />
           )}
         </section>
       )}
@@ -413,6 +487,13 @@ export default async function ProjectPage({
           ))}
         </section>
       )}
+
+      {isFamily && <ChapterFoot chapters={chapters} active={project.slug} noun="page" />}
+
+      <ProjectPager
+        prev={at > 0 ? listed[at - 1] : undefined}
+        next={at >= 0 ? listed[at + 1] : undefined}
+      />
     </>
   );
 }
