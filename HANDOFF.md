@@ -31,7 +31,7 @@ one file in a folder" over short-term convenience. Do not undo that.
 | Content | Markdown + YAML frontmatter in `content/projects/*.mdx` |
 | Markdown rendering | `react-markdown` + `remark-gfm`, in a server component |
 | Interactive 3D | Three.js, React Three Fiber, Drei |
-| Fonts | `next/font/google` — Bricolage Grotesque, Public Sans |
+| Fonts | `next/font/local` — Bricolage Grotesque, Public Sans, files in `app/fonts/`. Do not go back to `next/font/google`: it downloads at build time and has broken the Cloudflare build |
 | Build | `output: 'export'` to static HTML in `out/` |
 | Hosting | Cloudflare Workers Static Assets via `wrangler.jsonc` |
 | Node | v24, npm v11 |
