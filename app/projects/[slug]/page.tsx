@@ -21,7 +21,7 @@ import GaelForceRecruiting from "@/components/GaelForceRecruiting";
 import GaelForceOdomPod from "@/components/GaelForceOdomPod";
 import RobotArmTesting from "@/components/RobotArmTesting";
 import PcbProjects from "@/components/PcbProjects";
-import AiExperiments from "@/components/AiExperiments";
+import AiExperiments, { FlipClock } from "@/components/AiExperiments";
 import { getProject, getProjects } from "@/lib/projects";
 import { site } from "@/content/site";
 
@@ -201,6 +201,8 @@ export default async function ProjectPage({
           />
         </section>
       )}
+
+      {project.slug === "ai-experiments" && <FlipClock />}
 
       {MAKERLABS_TAB_SLUGS.includes(project.slug) && <MakerLabsTabs active={project.slug} />}
 

@@ -5,6 +5,7 @@ import {
   commits,
   deepDives,
   failures,
+  flipClock,
   intro,
   rules,
   skills,
@@ -110,6 +111,47 @@ function CommitChart() {
         </table>
       </details>
     </figure>
+  );
+}
+
+/** The newest test. The project page renders this above the hero photo. */
+export function FlipClock() {
+  return (
+    <section id="flip-clock" className="aiSection aiClock gutter">
+      <article className="aiCard">
+        <figure className="aiClockFigure">
+          <img src={flipClock.image.src} alt={flipClock.image.alt} width={1260} height={990} />
+          <figcaption>{flipClock.image.caption}</figcaption>
+        </figure>
+        <div className="aiCardMain">
+          <p className="aiClockMeta">
+            <span>Latest test · {flipClock.date}</span>
+            <span className="aiClockStatus">{flipClock.status}</span>
+          </p>
+          <p className="aiQuestion">{flipClock.question}</p>
+          <h2 className="aiCardTitle">{flipClock.title}</h2>
+          <div className="aiCopy">
+            {flipClock.story.map((s) => (
+              <p key={s}>{s}</p>
+            ))}
+          </div>
+          <div className="aiFacts">
+            {flipClock.facts.map((f) => (
+              <div key={f.label}>
+                <b>{f.value}</b>
+                <span>{f.label}</span>
+              </div>
+            ))}
+          </div>
+          <Chips links={flipClock.links} />
+        </div>
+        <aside className="aiLesson aiClockLesson" style={{ backgroundColor: flipClock.tint }}>
+          <span className="aiLessonTag">What it showed</span>
+          <h3 className="aiLessonTitle">{flipClock.lessonTitle}</h3>
+          <p>{flipClock.lesson}</p>
+        </aside>
+      </article>
+    </section>
   );
 }
 

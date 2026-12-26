@@ -51,6 +51,35 @@ export type TimelineEntry = {
   tint: string;
 };
 
+/** The newest test, shown above everything else on the page. */
+export const flipClock = {
+  date: "26 Dec 2026",
+  status: "Not printed yet",
+  question: "Can it design a whole machine?",
+  title: "Desk flip clock",
+  story: [
+    "I sent Claude a photo of s0lderi's flip clock and asked for a bigger one I could print. It had to run on an Arduino Uno, a mini breadboard and 9 g servos, with the power plug built into the case.",
+    "Claude designed every part, wrote the Arduino code and drew the wiring. Each digit has its own servo. One swing pushes a ratchet one tooth, and one flap drops.",
+  ],
+  facts: [
+    { value: "4", label: "servos, one per digit" },
+    { value: "40", label: "flaps" },
+    { value: "56 mm", label: "digits" },
+  ],
+  lessonTitle: "On screen isn't on my desk",
+  lesson:
+    "So far the parts don't clash, the ratchet moves one digit per swing in simulation, and the code compiles for the Uno. None of that is a real clock. Next I print one digit and see if it flips.",
+  links: [
+    { label: "Open the 3D model", href: "https://claude.ai/artifact/EkxZJmFW7LoaCAiUGmmZF6" },
+  ],
+  image: {
+    src: "/projects/ai-experiments/flip-clock-exploded.webp",
+    alt: "Exploded CAD view of the flip clock: orange front frame, black flaps with white digits, yellow ratchet drums, blue servos, blue case and an Arduino Uno",
+    caption: "The clock pulled apart in the 3D viewer.",
+  },
+  tint: "#F5C63C",
+};
+
 export const timeline: TimelineEntry[] = [
   {
     date: "Jun to Jul",

@@ -306,6 +306,63 @@
   border-bottom: 1px solid var(--color-hairline);
 }
 
+/* ---- Latest test: the flip clock, above the hero photo ---- */
+
+.aiClock {
+  padding-block: 0 44px;
+  border-top: 0;
+}
+
+.aiClockFigure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-right: 2px solid var(--color-ink);
+  background: #0a0a0a;
+}
+
+.aiClockFigure img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.aiClockFigure figcaption {
+  padding: 10px 16px;
+  border-top: 2px solid var(--color-ink);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.aiClockMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 14px;
+  color: var(--color-sub-text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.aiClockStatus {
+  padding: 3px 10px;
+  border: 2px dashed var(--color-muted);
+  border-radius: 6px;
+}
+
+.aiClock .aiFacts { margin-bottom: 0; }
+.aiClock .aiFacts b { font-size: 34px; }
+
+.aiClock .aiClockLesson {
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--color-ink);
+  border-left: 0;
+}
+
 /* ---- Timeline ---- */
 
 .aiTimeline {
@@ -790,6 +847,11 @@
   .aiHeadRow { grid-template-columns: minmax(0, 1fr); }
 
   .aiCard { grid-template-columns: minmax(0, 1fr); }
+
+  .aiClockFigure {
+    border-right: 0;
+    border-bottom: 2px solid var(--color-ink);
+  }
 
   .aiLesson {
     border-top: 2px solid var(--color-ink);
