@@ -306,7 +306,7 @@
   border-bottom: 1px solid var(--color-hairline);
 }
 
-/* ---- Latest test: the flip clock, above the hero photo ---- */
+/* ---- Latest test: the flip clock, in place of the hero photo ---- */
 
 .aiClock {
   padding-block: 0 44px;
@@ -322,20 +322,100 @@
 }
 
 .aiClockFigure img {
-  flex: 1;
   width: 100%;
-  min-height: 0;
-  object-fit: contain;
+  height: auto;
 }
 
-.aiClockFigure figcaption {
-  padding: 10px 16px;
-  border-top: 2px solid var(--color-ink);
-  background: var(--color-card);
-  color: var(--color-ink);
-  font-size: 13.5px;
-  font-weight: 600;
+/* The 3D viewer fills the figure: view buttons, stage, then one slider. */
+.aiViewer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 560px;
+  background: #1b1e25;
+  color: var(--color-paper);
+  font-size: 14px;
+  font-weight: 700;
 }
+
+.aiViewerEmpty {
+  align-items: center;
+  justify-content: center;
+}
+
+.aiViewerTabs,
+.aiViewerBar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.aiViewer button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid var(--color-paper);
+  border-radius: 10px;
+  color: var(--color-paper);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.aiViewer button:hover { background: #3a3c43; }
+
+.aiViewer button[aria-pressed="true"] {
+  border-color: var(--color-sun);
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+.aiViewerStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  cursor: grab;
+}
+
+.aiViewerStage:active { cursor: grabbing; }
+.aiViewerStage > div:first-child { position: absolute !important; inset: 0; }
+
+/* A sideways drag turns the clock. An up or down swipe still scrolls the page. */
+.aiViewerStage canvas { touch-action: pan-y !important; }
+
+.aiViewerHint {
+  position: absolute;
+  bottom: 6px;
+  left: 16px;
+  color: #b9bbc2;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.aiViewerLoading { color: var(--color-paper); }
+
+.aiViewerBar {
+  min-height: 64px;
+  border-top: 2px solid #3a3c43;
+}
+
+.aiViewerBar label {
+  display: flex;
+  flex: 1;
+  gap: 14px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.aiViewerBar input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--color-sun);
+  cursor: pointer;
+}
+
+.aiViewerBar button { min-width: 76px; }
 
 .aiClockMeta {
   display: flex;
@@ -361,6 +441,25 @@
   grid-column: 1 / -1;
   border-top: 2px solid var(--color-ink);
   border-left: 0;
+}
+
+.aiClockNote {
+  grid-column: 1 / -1;
+  padding: 26px;
+  border-top: 2px solid var(--color-ink);
+  color: var(--color-ink);
+}
+
+.aiClockNote > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 12px 48px;
+}
+
+.aiClockNote p {
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 /* ---- Timeline ---- */
@@ -717,7 +816,7 @@
 
 .aiFigures {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-top: 28px;
 }
@@ -848,6 +947,8 @@
 
   .aiCard { grid-template-columns: minmax(0, 1fr); }
 
+  .aiViewer { min-height: 460px; }
+
   .aiClockFigure {
     border-right: 0;
     border-bottom: 2px solid var(--color-ink);
@@ -874,7 +975,8 @@
   .aiDate { padding-top: 0; }
 
   .aiCardMain,
-  .aiLesson { padding: 20px; }
+  .aiLesson,
+  .aiClockNote { padding: 20px; }
 
   .aiChart { padding: 16px; }
   .aiBarPlot { height: 220px; }

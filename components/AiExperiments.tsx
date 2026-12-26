@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FlipClockStage from "./FlipClockStage";
 import "./AiExperiments.css";
 import {
   cad,
@@ -114,14 +115,13 @@ function CommitChart() {
   );
 }
 
-/** The newest test. The project page renders this above the hero photo. */
+/** The newest test. It takes the hero photo's place on the project page. */
 export function FlipClock() {
   return (
     <section id="flip-clock" className="aiSection aiClock gutter">
       <article className="aiCard">
         <figure className="aiClockFigure">
-          <img src={flipClock.image.src} alt={flipClock.image.alt} width={1260} height={990} />
-          <figcaption>{flipClock.image.caption}</figcaption>
+          <FlipClockStage still={flipClock.image} />
         </figure>
         <div className="aiCardMain">
           <p className="aiClockMeta">
@@ -150,6 +150,14 @@ export function FlipClock() {
           <h3 className="aiLessonTitle">{flipClock.lessonTitle}</h3>
           <p>{flipClock.lesson}</p>
         </aside>
+        <div className="aiClockNote">
+          <h3 className="aiLessonTag">A note from me</h3>
+          <div>
+            {flipClock.note.map((n) => (
+              <p key={n}>{n}</p>
+            ))}
+          </div>
+        </div>
       </article>
     </section>
   );

@@ -218,7 +218,7 @@ export default async function ProjectPage({
         </section>
       )}
 
-      {project.slug !== "dublin-micromouse-open" && !TOP_POSTS[project.slug] && (<section className="pb-11 gutter">
+      {project.slug !== "dublin-micromouse-open" && project.slug !== "ai-experiments" && !TOP_POSTS[project.slug] && (<section className="pb-11 gutter">
         {project.slug === "cubi" && project.media.src ? (
           <div className="grid overflow-hidden rounded-[16px] border-2 border-ink bg-[#111525] shadow-[var(--shadow-hard)] md:grid-cols-[44%_56%]">
             <div className="relative min-h-[520px] overflow-hidden md:min-h-[650px]">

@@ -70,13 +70,17 @@ export const flipClock = {
   lesson:
     "So far the parts don't clash, the ratchet moves one digit per swing in simulation, and the code compiles for the Uno. None of that is a real clock. Next I print one digit and see if it flips.",
   links: [
-    { label: "Open the 3D model", href: "https://claude.ai/artifact/EkxZJmFW7LoaCAiUGmmZF6" },
+    { label: "Open the full design", href: "https://claude.ai/artifact/EkxZJmFW7LoaCAiUGmmZF6" },
   ],
   image: {
     src: "/projects/ai-experiments/flip-clock-exploded.webp",
     alt: "Exploded CAD view of the flip clock: orange front frame, black flaps with white digits, yellow ratchet drums, blue servos, blue case and an Arduino Uno",
-    caption: "The clock pulled apart in the 3D viewer.",
   },
+  /** Albin's own words. Only the spelling is tidied. */
+  note: [
+    "This is my very first time using Anthropic's 3D design tool. I wanted to test Opus 5.6 with a really complex task, and on paper it checks out. I've used AI for CAD before, but nothing at this scale.",
+    "It's scary where AI is going, and I know how I'll be using this tool going forward. I'm happy I'm close to the front of technology for now, but it's too easy to fall behind.",
+  ],
   tint: "#F5C63C",
 };
 
@@ -418,6 +422,11 @@ export const cad = {
     },
   ],
   images: [
+    {
+      src: "/projects/galeforce/odom/06-odom-brace-onshape-1.png",
+      alt: "Onshape render of the odometry brace in the robot assembly, with motors, C-channel and omni wheels",
+      caption: "The odometry brace, in my Onshape assembly.",
+    },
     {
       src: "/projects/galeforce/odom/07-v-odom-pod-onshape.png",
       alt: "Onshape render of the V-shaped odometry pod, with two omni wheels at 90 degrees on sprung arms",
