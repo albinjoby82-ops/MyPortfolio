@@ -3,43 +3,52 @@ slug: lock-in
 order: 7
 hidden: true
 kind: Software
-title: Lock-In study repos
+title: Lock-In study sites
 year: "2026"
 sortYear: 2026
 tint: "#E4DDCC"
-status: "In progress"
-blurb: "A study method I made up to get exam-ready fast: one repo per module, where every idea is a short rule, a diagram and a question that makes me use it. Two so far, for Solid State Devices and Digital Electronics."
-lede: "Lecture slides are long and exams are short. Lock-In is how I close that gap: I map out what the exam actually asks, skip the rest, and turn each topic into a rule, a diagram and a question I have to answer before I can see the answer. Each module gets its own GitHub repo."
-tags: ["Markdown", "GitHub Pages", "JavaScript", "SVG", "Python"]
+status: "Offline until next semester"
+blurb: "A study method I made up to get exam-ready fast, turned into five websites, one per module. They got me through my autumn exams, and other people used them too."
+lede: "Lecture slides are long and exams are short. Lock-In is how I close that gap: work out what the exam actually asks, skip the rest, and practise that until it sticks. I built a site for each of five modules with Claude, and it went well over the exam period."
+tags: ["Claude", "JavaScript", "Python", "GitHub Pages", "Cloudflare"]
 links:
-  - { label: "Digital Electronics quiz site", href: "https://albinjoby82-ops.github.io/DE_Lock-In/" }
-  - { label: "DE_Lock-In on GitHub", href: "https://github.com/albinjoby82-ops/DE_Lock-In" }
-  - { label: "SSD_Lock-In on GitHub", href: "https://github.com/albinjoby82-ops/SSD_Lock-In" }
+  - { label: "Make your own", href: "https://github.com/albinjoby82-ops/UCD-STUDY-" }
 media:
   type: photo
-  caption: "TODO: add a screenshot of the K-map quiz"
+  src: /projects/lock-in/ssd-home.jpg
+  position: "50% 0%"
+  caption: "The Solid State Devices site: the whole module as one idea used four times."
 specs:
-  - { key: "Repos", value: "2 so far" }
-  - { key: "Modules", value: "Solid State Devices · Digital Electronics" }
-  - { key: "Each idea", value: "Rule → diagram → question" }
-  - { key: "Quiz", value: "154 questions, Digital Electronics" }
-  - { key: "Started", value: "2026" }
+  - { key: "Sites", value: "5, one per module" }
+  - { key: "Used for", value: "Autumn 2026 exams" }
+  - { key: "Answers checked by", value: "gcc · circuit simulation · algebra system" }
   - { key: "Built with", value: "Claude" }
+  - { key: "Now", value: "Offline, back next semester" }
 notes: []
 photos: []
 ---
 
 ## The method
 
-1. **Find what's examined.** List the tutorial questions and slide exercises, group them into topics in the order a beginner needs them, and drop anything none of them touch.
-2. **One idea at a time.** Every idea in the notes is a short rule, a diagram, then an "apply it" question with the answer hidden.
-3. **Test, then mix.** Each topic ends with a test in the exam's formats. Then mixed questions across topics, because the real exam isn't sorted by chapter.
-4. **Log the confusion.** Every question I get stuck on goes in a log under its topic, so I reread exactly what tripped me up.
+1. **Find what's examined.** Sort the real questions into types, put the common ones first, and drop what never comes up.
+2. **Try it first.** Most pages start with a question. The solution opens one step at a time, and only when I ask.
+3. **Do another one.** Similar questions sit underneath, so I can't just nod along to the answer.
+4. **Log the confusion.** Anything that trips me up goes in my notes, right beside the question.
 
-## SSD_Lock-In
+## The five sites
 
-EEEN20070 Solid State Devices: 14 topics, from the bond model through to pn junction diodes, end-of-topic tests built on the tutorial questions, two mock midterms and a formula sheet.
+- **Computer Engineering:** write C in the browser, run it with a real compiler, and get marked on what it prints.
+- **Digital Electronics:** fill in K-maps and truth tables by clicking. It checks every row, and rejects answers that are right but not minimal.
+- **Circuits:** type an answer and it tells you what kind of slip you made: wrong sign, wrong prefix or rounding.
+- **Multivariable Calculus:** short drills, then three mock exams with full worked solutions.
+- **Solid State Devices:** build a diagram step by step, then draw it from memory and mark yourself.
 
-## DE_Lock-In
+## Checking the AI
 
-Digital Electronics, Lectures 1 to 10. This one turned into a small quiz site on GitHub Pages: you fill in K-maps and truth tables by clicking, type Boolean expressions, and trace values through adders, decoders and muxes. It tests a typed expression on every row of the truth table, so any correct form is accepted, and it rejects answers that are right but not minimal. Every diagram is drawn from code, and a check script re-proves every answer before I push.
+An AI that writes practice questions can also write wrong answers. So the C code runs through gcc, the circuits answers are compared with a separate simulation, and the calculus mocks were checked with a computer algebra system.
+
+## After the exams
+
+I took each site down once its exam was over, because they were built around university material. I didn't think anyone else would use them, but people did.
+
+So I also made a [free study kit](https://github.com/albinjoby82-ops/UCD-STUDY-). You add your own slides, and your own AI agent builds you a study site. The slides never get published.

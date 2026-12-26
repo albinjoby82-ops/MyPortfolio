@@ -11,6 +11,39 @@ export type AiLink = { label: string; href: string };
 
 const GH = "https://github.com/albinjoby82-ops";
 
+/** The newest test, shown above everything else on the page. */
+export const flipClock = {
+  date: "26 Dec 2026",
+  status: "Not printed yet",
+  question: "Can it design a whole machine?",
+  title: "Desk flip clock",
+  story: [
+    "I sent Claude a photo of s0lderi's flip clock and asked for a bigger one I could print. It had to run on an Arduino Uno, a mini breadboard and 9 g servos, with the power plug built into the case.",
+    "Claude designed every part, wrote the Arduino code and drew the wiring. Each digit has its own servo. One swing pushes a ratchet one tooth, and one flap drops.",
+  ],
+  facts: [
+    { value: "4", label: "servos, one per digit" },
+    { value: "40", label: "flaps" },
+    { value: "56 mm", label: "digits" },
+  ],
+  lessonTitle: "On screen isn't on my desk",
+  lesson:
+    "So far the parts don't clash, the ratchet moves one digit per swing in simulation, and the code compiles for the Uno. None of that is a real clock. Next I print one digit and see if it flips.",
+  links: [
+    { label: "Open the full design", href: "https://claude.ai/artifact/EkxZJmFW7LoaCAiUGmmZF6" },
+  ],
+  image: {
+    src: "/projects/ai-experiments/flip-clock-exploded.webp",
+    alt: "Exploded CAD view of the flip clock: orange front frame, black flaps with white digits, yellow ratchet drums, blue servos, blue case and an Arduino Uno",
+  },
+  /** Albin's own words. Only the spelling is tidied. */
+  note: [
+    "This is my very first time using Anthropic's 3D design tool. I wanted to test Opus 5.6 with a really complex task, and on paper it checks out. I've used AI for CAD before, but nothing at this scale.",
+    "It's scary where AI is going, and I know how I'll be using this tool going forward. I'm happy I'm close to the front of technology for now, but it's too easy to fall behind.",
+  ],
+  tint: "#F5C63C",
+};
+
 export type Build = {
   type: string;
   title: string;
@@ -61,18 +94,18 @@ export const builds: { heading: string; checkLabel: string; items: Build[] } = {
       type: "Robotics",
       title: "Robot parts",
       what: "I describe a part, Claude builds it in code, and I get files for Onshape and the 3D printer.",
-      check: "I reject what doesn't fit. The brace in the photo above took eight versions.",
+      check: "I reject what doesn't fit. One robot brace took eight versions.",
       links: [{ label: "See the parts", href: "/projects/pcb-embedded-builds" }],
       tint: "#C8E6A0",
     },
     {
       type: "Exam prep",
       title: "Study sites",
-      what: "Four sites that turn my engineering modules into practice questions.",
-      check: "In the newest two, a real C compiler and a circuit solver check the answers.",
+      what: "Five sites, one per module, that got me through my autumn exams. I didn't expect it, but other people used them too.",
+      check: "A real C compiler, a circuit simulator and an algebra system check answers, so it isn't just the AI's word.",
       links: [
-        { label: "Try one", href: "https://albinjoby82-ops.github.io/DE_Lock-In/" },
-        { label: "The method", href: "/projects/lock-in" },
+        { label: "How they worked", href: "/projects/lock-in" },
+        { label: "Make your own", href: `${GH}/UCD-STUDY-` },
       ],
       tint: "#E4DDCC",
     },

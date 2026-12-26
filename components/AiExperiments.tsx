@@ -1,6 +1,7 @@
 import Link from "next/link";
+import FlipClockStage from "./FlipClockStage";
 import "./AiExperiments.css";
-import { builds, gap, rules, type AiLink } from "@/content/ai-experiments";
+import { builds, flipClock, gap, rules, type AiLink } from "@/content/ai-experiments";
 
 /**
  * The layout for /projects/ai-experiments. Server component, no client JS.
@@ -20,6 +21,58 @@ function Chip({ link }: { link: AiLink }) {
     <a href={link.href} target="_blank" rel="noreferrer" className="aiChip">
       {link.label} <span aria-hidden="true">↗</span>
     </a>
+  );
+}
+
+/** The newest test. It takes the hero photo's place on the project page. */
+export function FlipClock() {
+  return (
+    <section id="flip-clock" className="aiSection aiClock gutter">
+      <article className="aiCard">
+        <figure className="aiClockFigure">
+          <FlipClockStage still={flipClock.image} />
+        </figure>
+        <div className="aiCardMain">
+          <p className="aiClockMeta">
+            <span>Latest test · {flipClock.date}</span>
+            <span className="aiClockStatus">{flipClock.status}</span>
+          </p>
+          <p className="aiQuestion">{flipClock.question}</p>
+          <h2 className="aiCardTitle">{flipClock.title}</h2>
+          <div className="aiCopy">
+            {flipClock.story.map((s) => (
+              <p key={s}>{s}</p>
+            ))}
+          </div>
+          <div className="aiFacts">
+            {flipClock.facts.map((f) => (
+              <div key={f.label}>
+                <b>{f.value}</b>
+                <span>{f.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="aiChips">
+            {flipClock.links.map((l) => (
+              <Chip key={l.href} link={l} />
+            ))}
+          </div>
+        </div>
+        <aside className="aiLesson aiClockLesson" style={{ backgroundColor: flipClock.tint }}>
+          <span className="aiLessonTag">What it showed</span>
+          <h3 className="aiLessonTitle">{flipClock.lessonTitle}</h3>
+          <p>{flipClock.lesson}</p>
+        </aside>
+        <div className="aiClockNote">
+          <h3 className="aiLessonTag">A note from me</h3>
+          <div>
+            {flipClock.note.map((n) => (
+              <p key={n}>{n}</p>
+            ))}
+          </div>
+        </div>
+      </article>
+    </section>
   );
 }
 
