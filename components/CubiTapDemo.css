@@ -2204,48 +2204,20 @@
    portfolio's case-study grid. */
 .cubiPortfolioPortal {
   display: grid;
-  grid-template-columns: minmax(260px, 350px) minmax(500px, 710px);
-  justify-content: center;
+  grid-template-columns: minmax(260px, 420px) minmax(500px, 760px);
+  justify-content: space-between;
   gap: clamp(34px, 4vw, 58px);
   align-items: center;
-  padding-block: 62px 70px;
-  border-top: 2px solid #16181d;
-  background: #fbf8f1;
 }
 
 .cubiPortfolioIntro {
   max-width: 540px;
 }
 
-.cubiPortfolioKicker {
-  display: inline-flex;
-  margin-bottom: 22px;
-  padding: 7px 11px;
-  border: 2px solid #16181d;
-  border-radius: 7px;
-  background: #f5c63c;
-  color: #16181d;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  box-shadow: 3px 3px 0 #16181d;
-}
-
-.cubiPortfolioIntro h2 {
-  max-width: 10ch;
-  margin: 0;
-  color: #16181d;
-  font-family: var(--font-bricolage), sans-serif;
-  font-size: clamp(38px, 4.2vw, 58px);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.92;
-}
 
 .cubiPortfolioIntro > p {
   max-width: 48ch;
-  margin: 22px 0 26px;
+  margin: 0 0 26px;
   color: #333127;
   font-size: 16px;
   font-weight: 550;
@@ -2355,16 +2327,9 @@
     max-width: 710px;
   }
 
-  .cubiPortfolioIntro h2 {
-    max-width: 14ch;
-  }
 }
 
 @media (max-width: 620px) {
-  .cubiPortfolioPortal {
-    padding-block: 48px 56px;
-  }
-
   .cubiSite.cubiPortfolioDemoShell {
     padding: 9px;
     border-radius: 17px;

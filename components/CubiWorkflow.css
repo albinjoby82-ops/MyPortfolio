@@ -1,49 +1,7 @@
-.cubiWorkflow {
-  padding-block: 76px 82px;
-  border-top: 2px solid #16181d;
-  border-bottom: 2px solid #16181d;
-  background: #f5c63c;
-}
-
-.cubiWorkflowHead {
-  display: grid;
-  grid-template-columns: minmax(280px, .9fr) minmax(320px, 1.1fr);
-  align-items: end;
-  gap: 22px 60px;
-  max-width: 1240px;
-  margin: 0 auto 48px;
-}
-
-.cubiWorkflowHead .cubiPortfolioKicker {
-  grid-column: 1 / -1;
-  width: fit-content;
-  background: #fff;
-}
-
-.cubiWorkflowHead h2 {
-  max-width: 12ch;
-  margin: 0;
-  color: #16181d;
-  font-family: var(--font-bricolage), sans-serif;
-  font-size: clamp(40px, 5vw, 70px);
-  font-weight: 800;
-  letter-spacing: -.06em;
-  line-height: .9;
-}
-
-.cubiWorkflowHead > p {
-  max-width: 52ch;
-  margin: 0 0 3px;
-  color: #332f25;
-  font-size: 16px;
-  font-weight: 560;
-  line-height: 1.62;
-}
-
 .cubiWorkflowTimeline {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: 1240px;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -119,8 +77,7 @@
 }
 
 @media (max-width: 920px) {
-  .cubiWorkflowHead { grid-template-columns: 1fr; }
-  .cubiWorkflowHead h2 { max-width: 15ch; }
+
   .cubiWorkflowTimeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cubiWorkflowTimeline li,
   .cubiWorkflowTimeline li:nth-child(n + 5) { padding: 26px 22px; border-bottom: 2px solid rgba(22, 24, 29, .28); }
@@ -130,8 +87,7 @@
 }
 
 @media (max-width: 560px) {
-  .cubiWorkflow { padding-block: 56px 62px; }
-  .cubiWorkflowHead { margin-bottom: 32px; }
+
   .cubiWorkflowTimeline { grid-template-columns: 1fr; }
   .cubiWorkflowTimeline li,
   .cubiWorkflowTimeline li:nth-child(even),

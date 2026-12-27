@@ -2,6 +2,8 @@ import SocialPost from './SocialPost';
 import SummerMeetingWindow, { type FlickPhoto } from './SummerMeetingWindow';
 import './GaelForceCommunity.css';
 import './GaelForceRecruiting.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 
 // Instagram story highlights (instagram.com/s/...) cannot be embedded, so each
 // one renders as a story-shaped card that opens the highlight on Instagram.
@@ -67,22 +69,11 @@ const FIELD_PHOTOS: FlickPhoto[] = [
   },
 ];
 
-export default function GaelForceRecruiting() {
+/** GaelForce chapter: Timmy, the announcement, the info night. */
+export function GaelForceRecruiting({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section
-      className="gaelForceCommunity gutter"
-      aria-labelledby="galeforce-recruiting-title"
-    >
-      <div className="gaelForceCommunityInner">
-        <div className="gaelForceCommunityIntro">
-          <div>
-            <span className="galeForceKicker">05 · Recruiting again</span>
-            <h2 id="galeforce-recruiting-title">
-              Semester 1 started, and we needed more people.
-            </h2>
-          </div>
-
-          <div className="gaelForceCommunityCopy">
+    <>
+        <ChapterHead chapter={chapter} title="A new semester, a call for people, and a robot called Timmy.">
             <p>
               When the new semester began, recruitment became our main focus.
               We put a lot of effort into our social media, and we opened
@@ -98,8 +89,7 @@ export default function GaelForceRecruiting() {
               We took Timmy to the UCD Freshers tent and to the Techsesh, and
               he also became part of our social media posts.
             </p>
-          </div>
-        </div>
+        </ChapterHead>
 
         <div className="timmyBlock">
           <div className="timmyStories">
@@ -168,7 +158,7 @@ export default function GaelForceRecruiting() {
         <div className="gaelForceSummerBlock">
           <div className="gaelForceSummerHeading">
             <span className="galeForceKicker">Meanwhile, during the build</span>
-            <h3>The competition was announced. It&apos;s in Las Vegas.</h3>
+            <h3>Mid-build, the news landed: the competition is in Las Vegas.</h3>
           </div>
 
           <div className="gaelForceSummerDetails">
@@ -223,7 +213,7 @@ export default function GaelForceRecruiting() {
         <div className="gaelForceSummerBlock">
           <div className="gaelForceSummerHeading">
             <span className="galeForceKicker">Then, the info night</span>
-            <h3>60 people came to our info night.</h3>
+            <h3>Then 60 people turned up to our info night.</h3>
           </div>
 
           <div className="gaelForceSummerDetails">
@@ -278,29 +268,6 @@ export default function GaelForceRecruiting() {
           </div>
         </dl>
 
-        {/* Next moment on the timeline: the VEX field and electronics arrive. */}
-        <div className="gaelForceSummerBlock">
-          <div className="gaelForceSummerHeading">
-            <span className="galeForceKicker">Finally, the field</span>
-            <h3>Our VEX field and electronics arrived.</h3>
-          </div>
-
-          <div className="gaelForceSummerDetails">
-            <div className="gaelForceSummerCopy">
-              <p>
-                Our field and electronics from VEX finally arrived, and we
-                built the field for the first time.
-              </p>
-            </div>
-
-            <SummerMeetingWindow
-              photos={FIELD_PHOTOS}
-              label="GAELFORCE · THE FIELD"
-              noun="field photo"
-            />
-          </div>
-        </div>
-
         {INSTAGRAM_POSTS.length > 0 && (
           <div className="gaelForceLinkedInGrid timmyPosts">
             {INSTAGRAM_POSTS.map(({ post, caption }) => (
@@ -313,7 +280,28 @@ export default function GaelForceRecruiting() {
             ))}
           </div>
         )}
+    </>
+  );
+}
+
+/** GaelForce chapter: the VEX field and electronics arrive. */
+export function GaelForceField({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <>
+      <ChapterHead chapter={chapter} title="Our field finally arrived, so we built it.">
+        <p>
+          Our field and electronics from VEX finally arrived, and we
+          built the field for the first time.
+        </p>
+      </ChapterHead>
+
+      <div className="gfFieldPhotos">
+        <SummerMeetingWindow
+          photos={FIELD_PHOTOS}
+          label="GAELFORCE · THE FIELD"
+          noun="field photo"
+        />
       </div>
-    </section>
+    </>
   );
 }

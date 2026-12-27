@@ -54,7 +54,7 @@ export type Build = {
 };
 
 export const builds: { heading: string; checkLabel: string; items: Build[] } = {
-  heading: "What I made",
+  heading: "Six things I built, and how I check them.",
   checkLabel: "How I keep it in check",
   items: [
     {
@@ -95,7 +95,7 @@ export const builds: { heading: string; checkLabel: string; items: Build[] } = {
       title: "Robot parts",
       what: "I describe a part, Claude builds it in code, and I get files for Onshape and the 3D printer.",
       check: "I reject what doesn't fit. One robot brace took eight versions.",
-      links: [{ label: "See the parts", href: "/projects/pcb-embedded-builds" }],
+      links: [{ label: "See the parts", href: "/projects/pcb-embedded-builds#drivetrain" }],
       tint: "#C8E6A0",
     },
     {
@@ -121,7 +121,7 @@ export const builds: { heading: string; checkLabel: string; items: Build[] } = {
 };
 
 export const gap = {
-  heading: "When the AI got it wrong",
+  heading: "Two wrong answers to one question.",
   intro:
     "For one robot part I gave Claude a motor gap of 30.5 mm. The part looked wrong in Onshape, so we both doubted that number.",
   steps: [
@@ -134,7 +134,7 @@ export const gap = {
 };
 
 export const rules = {
-  heading: "How I work with AI",
+  heading: "Four rules I keep coming back to.",
   items: [
     { title: "Give it evidence", body: "Real dimensions, datasheets and screenshots with something to scale from." },
     { title: "Agree the plan first", body: "Changing a plan costs a line. Changing a model costs a rebuild." },

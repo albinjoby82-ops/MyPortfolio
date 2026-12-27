@@ -4,6 +4,9 @@ import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { sanitizeSvg } from '@/lib/cubiSanitizeSvg';
 import './CubiLogoLab.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
+import WhenVisible from './WhenVisible';
 
 const CubiBaseViewer = dynamic(() => import('./CubiBaseViewer'), {
   ssr: false,
@@ -25,7 +28,7 @@ const PRESETS: Preset[] = [
 
 const PRINT_RED = '#d43b2f';
 
-export default function CubiLogoLab() {
+export default function CubiLogoLab({ chapter }: { chapter: ChapterMeta }) {
   const [selected, setSelected] = useState<Preset>(PRESETS[0]);
   const [cleanSvg, setCleanSvg] = useState('');
 
@@ -48,10 +51,10 @@ export default function CubiLogoLab() {
   }
 
   return (
-    <section className="cubiLogoShowcase gutter" aria-labelledby="cubi-logo-lab-title">
+    <>
+      <ChapterHead chapter={chapter} title="Making any logo printable." />
+      <div className="cubiLogoShowcase">
       <div className="cubiLogoStory">
-        <span className="cubiPortfolioKicker">02 · Image converter</span>
-        <h2 id="cubi-logo-lab-title">Making any logo printable.</h2>
         <p>
           Customers rarely have perfect vector artwork. Cubi analyses the
           upload, creates clean candidates and turns the chosen result into a
@@ -80,7 +83,7 @@ export default function CubiLogoLab() {
             className="cubiLogoProductStage"
             aria-label={`${selected.label} logo shown on the original black and red Cubi Base model`}
           >
-            <CubiBaseViewer logoSvg={cleanSvg} logoName={selected.label} />
+            <WhenVisible className="cubiLogoViewerLoading"><CubiBaseViewer logoSvg={cleanSvg} logoName={selected.label} /></WhenVisible>
             <div className="cubiLogoStageLegend">
               <span>Drag to rotate</span>
             </div>
@@ -113,6 +116,7 @@ export default function CubiLogoLab() {
           </div>
         </div>
       </div>
-    </section>
+      </div>
+    </>
   );
 }

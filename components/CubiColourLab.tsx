@@ -6,6 +6,9 @@ import ColorStep, {
   type ColourOption,
 } from './cubi-runtime/customizer/core/ColorStep';
 import './CubiColourLab.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
+import WhenVisible from './WhenVisible';
 
 const CubiBaseViewer = dynamic(() => import('./CubiBaseViewer'), {
   ssr: false,
@@ -29,14 +32,14 @@ const BOARD_COLOURS: ColourOption[] = [
 
 const STEPS = ['Board colour', 'Tile colour', 'Board text', 'Logo', 'Icons & paint'];
 
-export default function CubiColourLab() {
+export default function CubiColourLab({ chapter }: { chapter: ChapterMeta }) {
   const [boardColor, setBoardColor] = useState('#090909');
 
   return (
-    <section className="cubiColourShowcase gutter" aria-labelledby="cubi-colour-lab-title">
+    <>
+      <ChapterHead chapter={chapter} title="The product changes while you design it." />
+      <div className="cubiColourShowcase">
       <div className="cubiColourStory">
-        <span className="cubiPortfolioKicker">03 · 3D customiser</span>
-        <h2 id="cubi-colour-lab-title">The product changes while you design it.</h2>
         <p>
           I built one shared customiser that maps each product&apos;s meshes,
           positions converted logos and updates physical materials and icons live.
@@ -67,7 +70,7 @@ export default function CubiColourLab() {
 
         <div className="cubiColourWorkspace">
           <div className="cubiColourStage">
-            <CubiBaseViewer boardColor={boardColor} tileColor="#d43b2f" />
+            <WhenVisible className="cubiLogoViewerLoading"><CubiBaseViewer boardColor={boardColor} tileColor="#d43b2f" /></WhenVisible>
             <div className="cubiColourStageNotes" aria-hidden="true">
               <span>Drag to rotate</span>
               <span>Every change updates live</span>
@@ -85,6 +88,7 @@ export default function CubiColourLab() {
           </div>
         </div>
       </div>
-    </section>
+      </div>
+    </>
   );
 }

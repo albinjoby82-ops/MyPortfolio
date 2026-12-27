@@ -2,6 +2,8 @@
 
 import CubiTapDemo from './CubiTapDemo';
 import './CubiTapDemo.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 
 function WebsitePreview() {
   return (
@@ -31,12 +33,12 @@ function InstagramPreview() {
   );
 }
 
-export default function CubiPortal() {
+export default function CubiPortal({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section className="cubiPortfolioPortal gutter" aria-labelledby="cubi-portal-title">
+    <>
+      <ChapterHead chapter={chapter} title="A physical shortcut to anywhere online." />
+      <div className="cubiPortfolioPortal">
       <div className="cubiPortfolioIntro">
-        <span className="cubiPortfolioKicker">01 · How Cubi works</span>
-        <h2 id="cubi-portal-title">A physical shortcut to anywhere online.</h2>
         <p>
           Each removable tile contains an NFC tag. A customer chooses what it
           opens, designs the surrounding product in the browser and receives a
@@ -71,6 +73,7 @@ export default function CubiPortal() {
           drag its top edge onto either tile.
         </p>
       </div>
-    </section>
+      </div>
+    </>
   );
 }

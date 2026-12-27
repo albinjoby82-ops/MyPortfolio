@@ -1,30 +1,6 @@
-.odomPod {
-  padding-block: 92px 110px;
-  border-top: 2px solid #16181d;
-  background: #f5f3ed;
-}
-
 .odomInner {
-  max-width: 1240px;
+  max-width: 1300px;
   margin-inline: auto;
-}
-
-.odomIntro {
-  display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-  gap: 52px 82px;
-  align-items: start;
-}
-
-.odomIntro h2 {
-  max-width: 12ch;
-  margin: 30px 0 0;
-  color: #16181d;
-  font-family: var(--font-bricolage), sans-serif;
-  font-size: clamp(40px, 5vw, 70px);
-  font-weight: 800;
-  letter-spacing: -.065em;
-  line-height: .92;
 }
 
 .odomCopy {
@@ -95,7 +71,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   overflow: hidden;
-  margin-top: 64px;
   border: 2px solid #16181d;
   border-radius: 14px;
   background: #fff;
@@ -117,7 +92,6 @@
 }
 
 .odomTracks span,
-.odomCard > span,
 .odomCallout > span,
 .odomThree span {
   margin-bottom: 12px;
@@ -138,89 +112,8 @@
 }
 
 /* ── Chapters ───────────────────────────────────────────── */
-.odomChapter {
-  margin-top: 88px;
-  padding-top: 40px;
-  border-top: 2px solid #16181d;
-}
-
-.odomChapterHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 18px;
-  margin-bottom: 30px;
-}
-
-.odomChapterHead h3 {
-  margin: 0;
-  color: #16181d;
-  font-family: var(--font-bricolage), sans-serif;
-  font-size: clamp(32px, 4vw, 54px);
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: .98;
-}
-
-.odomNo,
-.odomStatus {
-  border: 2px solid #16181d;
-  border-radius: 7px;
-  padding: 6px 10px;
-  background: #c6e4f5;
-  color: #16181d;
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.odomStatus {
-  background: #ffd9b8;
-}
 
 /* ── Component cards ────────────────────────────────────── */
-.odomCards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 42px;
-}
-
-.odomCard {
-  border: 2px solid #16181d;
-  border-radius: 16px;
-  padding: 26px 28px 12px;
-  background: #fff;
-  box-shadow: 6px 6px 0 #16181d;
-  color: #302d27;
-  font-size: 15px;
-  font-weight: 540;
-  line-height: 1.64;
-}
-
-.odomCard:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.odomCard > span {
-  display: block;
-  margin-bottom: 8px;
-}
-
-.odomCard h4 {
-  margin: 0 0 14px;
-  color: #16181d;
-  font-family: var(--font-bricolage), sans-serif;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: 1.05;
-}
-
-.odomCard p {
-  margin: 0 0 14px;
-}
 
 /* ── Figures ────────────────────────────────────────────── */
 .odomSplit {
@@ -351,12 +244,6 @@
   background: #e3f1d3;
 }
 
-.odomStatusBox {
-  max-width: 78ch;
-  margin-top: 34px;
-  background: #fff3c9;
-}
-
 .odomThree {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -475,27 +362,16 @@
   text-underline-offset: 3px;
 }
 
-
 .odomTwo {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .odomIntro,
   .odomSplit,
-  .odomCards,
   .odomGrid2,
   .odomCallouts {
     grid-template-columns: 1fr;
-  }
-
-  .odomIntro {
-    gap: 34px;
-  }
-
-  .odomIntro h2 {
-    max-width: 14ch;
   }
 
   .odomTall img {
@@ -527,21 +403,19 @@
 }
 
 @media (max-width: 560px) {
-  .odomPod {
-    padding-block: 62px 76px;
-  }
 
-  .odomIntro h2 {
-    margin-top: 24px;
-    font-size: clamp(38px, 11.5vw, 54px);
-  }
-
-  .odomChapter {
-    margin-top: 64px;
-  }
-
-  .odomCard,
   .odomCallout {
     padding-inline: 20px;
   }
+}
+
+/* A sub-part inside a chapter. */
+.odomH3 {
+  margin: 72px 0 30px;
+  padding-top: 32px;
+  border-top: 2px solid rgba(22, 24, 29, .32);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1;
 }

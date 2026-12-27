@@ -22,6 +22,35 @@ specs:
   - { key: "Software", value: "Python · URDF" }
 notes: []
 photos: []
+chapters:
+  - id: overview
+    label: "Down the rabbit hole"
+    title: "I wanted to know how a robot arm actually works."
+    summary: "What the arm is, what I built, and what I didn't design."
+    bg: "#FBF8F1"
+    sections: ["Why I built it", "What I actually built"]
+  - id: testing
+    label: "Breaking it on the bench"
+    summary: "Clips from the bench: moving it, breaking it, working out why."
+    bg: "#EE8570"
+  - id: electronics
+    label: "Eight servos, one bus"
+    title: "Eight servos share one bus. Then it went quiet."
+    summary: "Power, serial communication, and debugging a dead bus."
+    bg: "#FBF8F1"
+    sections: ["Powering eight hungry servos", "The time every servo disappeared", "What the hardware taught me"]
+  - id: control
+    label: "Teaching it to move"
+    title: "From servo IDs to a whole robot."
+    summary: "Python control, motion replay, a URDF and kinematics."
+    bg: "#F1EDE2"
+    sections: ["Talking to the servos in Python", "Record a move, play it back", "Describing the arm as a robot (URDF)", "Keeping the end effector steady"]
+  - id: next
+    label: "What's next"
+    title: "It isn't finished, but it changed how I see robotics."
+    summary: "What I learned, and what I want to return to."
+    bg: "#FBF8F1"
+    sections: ["What I learned", "What's on the list", "The dream: a desktop robot assistant"]
 ---
 
 > This project took me down a rabbit hole. I ended up looking deep into machine learning, and reinforcement learning with robots in particular: lots of YouTube videos and research, and a close look at how NVIDIA Isaac Sim works. I even used NVIDIA Brev to give Isaac Sim a go. I calmed down eventually, but RL has been on my mind ever since.
@@ -30,7 +59,7 @@ photos: []
 >
 > The world around robotics is moving quickly, and I hope to be part of it one day.
 
-## Overview
+## Why I built it
 
 This project started as an electronics and robotics project to learn how a
 multi-axis robotic arm actually works beyond simply buying a finished robot.
@@ -54,7 +83,7 @@ This gave me a platform for experimenting with servo communication, robot
 joint control, motion recording, coordinate systems and eventually
 higher-level autonomous control.
 
-## Electronics
+## Powering eight hungry servos
 
 One of the first parts of the project was understanding how to correctly
 power and communicate with multiple relatively high-current servos.
@@ -77,7 +106,7 @@ substantially more current than the control electronics can provide, meaning
 the servo power system has to be designed separately while still maintaining
 reliable communication between the controller and actuators.
 
-## Python servo control
+## Talking to the servos in Python
 
 I began controlling the arm through Python using an STS3215-compatible Python
 library. The goal was to create software that could communicate directly with
@@ -89,7 +118,7 @@ representation and useful joint movements. Rather than only creating
 predetermined movements, I wanted the software architecture to eventually
 allow higher-level programs to control the arm.
 
-## Motion recording and replay
+## Record a move, play it back
 
 One of the features I experimented with was recording and replaying robot
 movements. The idea was to capture the positions of each joint at different
@@ -103,7 +132,7 @@ problems such as movement speed, synchronising multiple joints, interpolation
 between recorded positions and producing smooth motion rather than moving
 abruptly between individual poses.
 
-## Robot model and URDF
+## Describing the arm as a robot (URDF)
 
 As the project developed, I also began creating a URDF representation of the
 robot. The purpose of the URDF was to describe the arm as a system of links
@@ -117,7 +146,7 @@ parent and child links, and end-effector position and orientation. This
 connected the mechanical construction of the arm with the electronics and
 software controlling it.
 
-## End-effector orientation
+## Keeping the end effector steady
 
 One problem I became interested in was maintaining a particular orientation
 of the end effector while moving the arm. For example, if the shoulder and
@@ -133,7 +162,7 @@ eventually wanted to be able to say "move the end effector here while
 maintaining this orientation." That requires calculating the joint
 configuration necessary to produce the requested pose.
 
-## Mechanical learning
+## What the hardware taught me
 
 Although this was primarily an electronics project, building the physical arm
 forced me to learn a significant amount of mechanical engineering along the
@@ -149,7 +178,7 @@ influence its actual behaviour. That interaction between mechanical,
 electrical and software systems became one of the most useful parts of the
 project.
 
-## Debugging the servo bus
+## The time every servo disappeared
 
 The project also gave me experience troubleshooting an actual hardware
 communication failure. At one point, my software stopped detecting the
@@ -164,7 +193,7 @@ driver/controller board. Although this stopped progress on parts of the
 project, it was also a useful lesson in electronics debugging: software,
 communications, power and hardware all have to be considered together.
 
-## Longer-term goal: desktop robot assistant
+## The dream: a desktop robot assistant
 
 My longer-term goal was to use the arm as a platform for experimenting with
 intelligent robotics. Rather than creating a robot that only executes
@@ -185,7 +214,7 @@ joint commands → serial servo bus → physical movement
 This part of the project remains largely experimental and is something I want
 to return to.
 
-## What I actually built / worked on
+## What I actually built
 
 The completed and experimental work on the project included physically 3D
 printing and assembling the robot arm, installing and wiring eight serial bus
@@ -201,7 +230,7 @@ However, manufacturing and assembling it gave me practical experience with
 mechanical systems that I had not originally expected from what began
 primarily as an electronics project.
 
-## What I want to do next
+## What's on the list
 
 The project is unfinished, and there are several areas I want to return to:
 

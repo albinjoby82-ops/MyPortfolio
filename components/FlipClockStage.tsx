@@ -2,6 +2,7 @@
 
 import { Component, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
+import WhenVisible from './WhenVisible';
 
 type Still = { src: string; alt: string };
 
@@ -33,7 +34,9 @@ class StillOnError extends Component<{ still: Still; children: ReactNode }, { fa
 export default function FlipClockStage({ still }: { still: Still }) {
   return (
     <StillOnError still={still}>
-      <Viewer />
+      <WhenVisible className="aiViewer">
+        <Viewer />
+      </WhenVisible>
       <noscript>
         <img src={still.src} alt={still.alt} width={1260} height={990} />
       </noscript>

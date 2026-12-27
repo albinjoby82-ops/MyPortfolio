@@ -1,22 +1,6 @@
-/* /projects/ai-experiments. Same language as the rest of the site: 2px ink
+/* /projects/ai-experiments. Chapter heads and grounds come from
+   chapters.css. Same language as the rest of the site: 2px ink
    borders, hard offset shadows, Bricolage headings, tints from the handoff. */
-
-.aiSection {
-  padding-block: 64px;
-  border-top: 2px solid var(--color-ink);
-}
-
-.aiGroundBlue { background: #c6e4f5; }
-.aiGroundInk { background: var(--color-ink); }
-
-.aiH2 {
-  font-size: clamp(34px, 4.2vw, 56px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
-
-.aiGroundInk .aiH2 { color: var(--color-paper); }
 
 .aiCopy {
   font-size: 16px;
@@ -26,19 +10,17 @@
 
 .aiCopy p + p { margin-top: 12px; }
 
-/* ---- Latest test: the flip clock, in place of the hero photo ---- */
-
-.aiClock {
-  padding-block: 0 44px;
-  border-top: 0;
-}
+/* ---- The flip clock: 3D viewer in the header, story in chapter 1 ---- */
 
 .aiClockFigure {
   display: flex;
   flex-direction: column;
-  margin: 0;
-  border-right: 2px solid var(--color-ink);
+  margin: 32px 0 0;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 16px;
   background: #0a0a0a;
+  box-shadow: var(--shadow-hard);
 }
 
 .aiClockFigure img {
@@ -51,7 +33,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  min-height: 560px;
+  min-height: 480px;
   background: #1b1e25;
   color: var(--color-paper);
   font-size: 14px;
@@ -158,12 +140,6 @@
 .aiClock .aiFacts b { font-size: 34px; }
 .aiClock .aiChips { margin-top: 22px; }
 
-.aiClock .aiClockLesson {
-  grid-column: 1 / -1;
-  border-top: 2px solid var(--color-ink);
-  border-left: 0;
-}
-
 .aiClockNote {
   grid-column: 1 / -1;
   padding: 26px;
@@ -195,14 +171,6 @@
 }
 
 .aiCardMain { padding: 24px 26px; }
-
-.aiQuestion {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--color-rust);
-  font-size: 14px;
-  font-weight: 700;
-}
 
 .aiCardTitle {
   display: block;
@@ -269,11 +237,11 @@
 /* The flip clock card, on smaller screens. */
 @media (max-width: 900px) {
   .aiCard { grid-template-columns: minmax(0, 1fr); }
-  .aiViewer { min-height: 460px; }
+  .aiViewer { min-height: 440px; }
 
-  .aiClockFigure {
-    border-right: 0;
-    border-bottom: 2px solid var(--color-ink);
+  .aiLesson {
+    border-top: 2px solid var(--color-ink);
+    border-left: 0;
   }
 }
 
@@ -289,7 +257,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
-  margin-top: 36px;
   list-style: none;
 }
 
@@ -381,7 +348,6 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 28px;
   list-style: none;
 }
 
@@ -432,7 +398,9 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px 36px;
-  margin-top: 36px;
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 16px;
+  background: var(--color-ink);
   list-style: none;
 }
 
@@ -467,8 +435,6 @@
 }
 
 @media (max-width: 760px) {
-  .aiSection:not(.aiClock) { padding-block: 48px; }
-
   .aiBuilds,
   .aiRules { grid-template-columns: minmax(0, 1fr); }
 

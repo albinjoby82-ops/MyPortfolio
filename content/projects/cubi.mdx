@@ -24,6 +24,32 @@ specs:
   - { key: "Output", value: "3MF → Bambu Studio" }
 notes: []
 photos: []
+chapters:
+  - id: how-it-works
+    label: "Tap it"
+    summary: "Tap a phone on a tile. Try the live demo."
+    bg: "#FBF8F1"
+  - id: logo-converter
+    label: "Any logo, printable"
+    summary: "Turning any customer logo into something printable."
+    bg: "#F1EDE2"
+    sections: ["Why the logo converter took the longest"]
+  - id: product
+    label: "Making it real"
+    summary: "The 3D customiser, and designing the physical parts in Fusion."
+    bg: "#FBF8F1"
+    sections: ["Then it had to work as a real object"]
+  - id: order-to-print
+    label: "From order to printer"
+    summary: "Stripe, Cloudflare and Firestore, through to Bambu Studio."
+    bg: "#F5C63C"
+    sections: ["My first live product on Cloudflare and GitHub", "Behind the counter"]
+  - id: outcome
+    label: "What it became"
+    title: "It changed how I build."
+    summary: "Reaching customers, and what the project taught me."
+    bg: "#FBF8F1"
+    sections: ["Going out to find customers", "What Cubi became"]
 ---
 
 ## Why the logo converter took the longest
@@ -55,7 +81,7 @@ geometry is normalised into a predictable printable shape. The same cleaned SVG
 drives both the live 3D decal and the physical logo inset, so the preview and the
 manufacturing pipeline are working from the same source.
 
-## Designing the physical product
+## Then it had to work as a real object
 
 I designed the Cubi hardware in Fusion around the parts that had to work in the
 real world: removable NFC tiles, fitted recesses, separate colour inserts and
@@ -76,7 +102,7 @@ slicer, printed the pieces, checked the inlays and fits, then changed the model,
 mesh mapping or exporter until the digital order survived as a real assembled
 Cubi.
 
-## Cloudflare, GitHub and the route to Bambu Studio
+## My first live product on Cloudflare and GitHub
 
 Cubi was my first time using Cloudflare to run a complete live product, rather
 than simply putting a website online. I had to learn how the public storefront,
@@ -113,7 +139,7 @@ that point took repeated slicer tests. The browser preview could not tell me whe
 an icon had become empty geometry or when Bambu would interpret two parts
 incorrectly, so every stage had to be tested as part of one connected system.
 
-## The private production studio
+## Behind the counter
 
 The admin panel is where the web product becomes a small manufacturing system.
 It gives me a live order queue, payment badges, an order-detail viewer, 3MF and
@@ -125,7 +151,7 @@ society crest approvals. Firebase Authentication protects the interface, while
 Firestore rules and server-issued admin claims protect the data independently
 of what the browser displays.
 
-## Building the route to market
+## Going out to find customers
 
 I also built the first customer-acquisition workflow around the product. My
 scrapers collected society names, contact addresses and crests across Irish

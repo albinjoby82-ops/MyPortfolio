@@ -1,4 +1,6 @@
 import './GaelForceOdomPod.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 import SummerMeetingWindow, { type FlickPhoto } from './SummerMeetingWindow';
 
 const REPO = 'https://github.com/albinjoby82-ops/ODOM-Wirte-UP';
@@ -147,20 +149,12 @@ const LINK_PHOTOS: FlickPhoto[] = [
   },
 ];
 
-export default function GaelForceOdomPod() {
-  return (
-    <section className="odomPod gutter" aria-labelledby="odom-pod-title">
-      <div className="odomInner">
-        {/* ── Intro ───────────────────────────────────────────── */}
-        <div className="odomIntro">
-          <div>
-            <span className="galeForceKicker">The ODOM POD</span>
-            <h2 id="odom-pod-title">
-              The V5 is a good motor controller and a poor sensor platform.
-            </h2>
-          </div>
+/* The ODOM POD, one component per chapter of the PCB & embedded page. */
 
-          <div className="odomCopy">
+export function OdomBreadboard({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="odomInner">
+      <ChapterHead chapter={chapter} title="The V5 is a good motor controller and a poor sensor platform.">
             <p>
               The ODOM POD is an ESP32-S3 odometry and localization pod. It
               reads the sensors the V5 brain can&apos;t, works out where the
@@ -169,13 +163,13 @@ export default function GaelForceOdomPod() {
               never touches a motor command.
             </p>
             <p>
-              This page starts at the breadboard that worked, then goes to a
+              The story starts at the breadboard that worked, then goes to a
               first PCB that taught us something, a second PCB that needed a
               few hand fixes but now works, and the pods for the drivetrain.
               Why I chose each part is in the full write-up on GitHub, along
               with the design files, Gerbers and firmware.
             </p>
-            <div className="odomLinks">
+<div className="odomLinks">
               <a href={REPO} target="_blank" rel="noreferrer">
                 Full write-up on GitHub ↗
               </a>
@@ -186,8 +180,7 @@ export default function GaelForceOdomPod() {
                 Firmware ↗
               </a>
             </div>
-          </div>
-        </div>
+      </ChapterHead>
 
         <div className="odomTracks" aria-label="How the pod is split">
           <div>
@@ -204,12 +197,7 @@ export default function GaelForceOdomPod() {
           </div>
         </div>
 
-        {/* ── 1. Breadboard ───────────────────────────────────── */}
-        <div className="odomChapter">
-          <div className="odomChapterHead">
-            <span className="odomNo">Part 1</span>
-            <h3>What we built on the breadboard</h3>
-          </div>
+          <h3 className="odomH3">What we built on the breadboard</h3>
 
           <div className="odomSplit">
             <Figure
@@ -314,17 +302,14 @@ export default function GaelForceOdomPod() {
             . Build it with PlatformIO (ESP-IDF) for the ESP32-S3-DevKitC-1
             with the N8R8 module.
           </p>
-        </div>
+    </div>
+  );
+}
 
-        {/* ── 2. PCB V1 ───────────────────────────────────────── */}
-        <div className="odomChapter">
-          <div className="odomChapterHead">
-            <span className="odomNo">Part 2</span>
-            <h3>PCB V1</h3>
-          </div>
-
-          <div className="odomCopy odomWide">
-            <h4>The idea</h4>
+export function OdomPcbV1({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="odomInner">
+      <ChapterHead chapter={chapter} title="We copied the breadboard. It worked, and it was a mess.">
             <p>
               The breadboard worked, so the first PCB was a direct copy of it:
               the same schematic, the same parts and the same connections, laid
@@ -332,7 +317,9 @@ export default function GaelForceOdomPod() {
               the board was made in the Elecworkshop, and the parts were
               soldered on.
             </p>
-          </div>
+      </ChapterHead>
+
+
 
           <div className="odomGrid2 odomPhotos">
             <Figure
@@ -425,17 +412,14 @@ export default function GaelForceOdomPod() {
             <a href={gh('hardware/v1/gerbers.zip')} target="_blank" rel="noreferrer">Gerbers</a> and the{' '}
             <a href={gh('hardware/v1', 'tree')} target="_blank" rel="noreferrer">KiCad project</a> from GitHub.
           </p>
-        </div>
+    </div>
+  );
+}
 
-        {/* ── 3. PCB V2 ───────────────────────────────────────── */}
-        <div className="odomChapter">
-          <div className="odomChapterHead">
-            <span className="odomNo">Part 3</span>
-            <h3>PCB V2</h3>
-            <span className="odomStatus">Tested · fixed by hand</span>
-          </div>
-
-          <div className="odomCopy odomWide">
+export function OdomPcbV2({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="odomInner">
+      <ChapterHead chapter={chapter} title="V2 starts from where the cables go." status="Tested · fixed by hand">
             <p>
               V2 was meant to fix what went wrong with V1. It has two changes:
               an IMU ground fix, and a pin map that follows where the cables
@@ -443,7 +427,9 @@ export default function GaelForceOdomPod() {
               ended up with a working V2, so the next step is testing the MCL
               firmware on it.
             </p>
-          </div>
+      </ChapterHead>
+
+
 
           <div className="odomThree odomTwo">
             <div>
@@ -547,23 +533,22 @@ export default function GaelForceOdomPod() {
             <a href={gh('docs', 'tree')} target="_blank" rel="noreferrer">full write-up ↗</a>{' '}
             is on GitHub.
           </p>
-        </div>
+    </div>
+  );
+}
 
-        {/* ── 4. The link to the brain ────────────────────────── */}
-        <div className="odomChapter">
-          <div className="odomChapterHead">
-            <span className="odomNo">Part 4</span>
-            <h3>The link to the brain</h3>
-            <span className="odomStatus">Working</span>
-          </div>
-
-          <div className="odomCopy odomWide">
+export function OdomBrainLink({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="odomInner">
+      <ChapterHead chapter={chapter} title="Getting the pod and the V5 brain to talk." status="Working">
             <p>
               Once the PCB was working with the ESP32, Ronan and I started on
               the link between the pod and the V5 brain. It needed connecting
               up, and once it was, the brain could read the pod&apos;s data.
             </p>
-          </div>
+      </ChapterHead>
+
+
 
           <div className="mt-6 max-w-[680px]">
             <SummerMeetingWindow
@@ -572,17 +557,14 @@ export default function GaelForceOdomPod() {
               noun="link photo"
             />
           </div>
-        </div>
+    </div>
+  );
+}
 
-        {/* ── 5. On the drivetrain ────────────────────────────── */}
-        <div className="odomChapter">
-          <div className="odomChapterHead">
-            <span className="odomNo">Part 5</span>
-            <h3>On the drivetrain</h3>
-            <span className="odomStatus">Waiting for the field</span>
-          </div>
-
-          <div className="odomCopy odomWide">
+export function OdomDrivetrain({ chapter }: { chapter: ChapterMeta }) {
+  return (
+    <div className="odomInner">
+      <ChapterHead chapter={chapter} title="Printed, and waiting for a turn on the field." status="Waiting for the field">
             <p>
               The next step is testing MCL on the real drivetrain, out on the
               field. For that I designed and 3D printed the odom pods. They
@@ -596,12 +578,14 @@ export default function GaelForceOdomPod() {
               motors, with an encoder mount built in for each wheel. It is only
               there so we can test MCL. It is not the final one.
             </p>
-            <div className="odomLinks">
+<div className="odomLinks">
               <a href={BRACE_REPO} target="_blank" rel="noreferrer">
                 Brace CAD and design process ↗
               </a>
             </div>
-          </div>
+      </ChapterHead>
+
+
 
           <div className="odomGrid2">
             <Figure
@@ -666,8 +650,6 @@ export default function GaelForceOdomPod() {
             alt="An Onshape screenshot of another odom pod version: a 2.75 inch omni wheel in a window in a flat orange arm, with a vertical guide post and cap at each end of the arm and a light blue base flange with screw holes under each end"
             caption="The other version of the pod, in Onshape. The omni wheel sits in a window in the orange arm, with a guide post and cap at each end, and a blue base flange under each end."
           />
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }

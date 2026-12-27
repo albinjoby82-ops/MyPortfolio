@@ -1,14 +1,17 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import MicromousePosters from './MicromousePosters';
 import MicromouseDeck from './MicromouseDeck';
 import SocialPost from './SocialPost';
+import WhenVisible from './WhenVisible';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 import './MicromouseChapters.css';
 
 /**
- * The Dublin Micromouse Open story as a three-chapter book. Photo, reel and
+ * The Dublin Micromouse Open story, one component per chapter. Photo, reel and
  * vlog tiles are placeholders until the event media is added: pass `src` to a
  * <Slot> / `src` + `poster` to a <Video> to swap one in (files go in
  * public/projects/micromouse/).
@@ -18,16 +21,6 @@ const MouseCadViewer = dynamic(() => import('./MouseCadViewer'), {
   ssr: false,
   loading: () => <div className="mmcCad" />,
 });
-
-type Chapter = 1 | 2 | 3 | 4 | 5;
-
-const CHAPTERS: { n: Chapter; tab: string; bg: string }[] = [
-  { n: 1, tab: 'The idea', bg: '#fbf8f1' },
-  { n: 2, tab: 'Design & prep', bg: '#ee8570' },
-  { n: 3, tab: 'The hype & the day', bg: '#f5f3ed' },
-  { n: 4, tab: 'Aftermath', bg: '#f5c63c' },
-  { n: 5, tab: 'Credits', bg: '#fbf8f1' },
-];
 
 /* ---- Media primitives ------------------------------------------------ */
 
@@ -164,33 +157,6 @@ function Step({
   );
 }
 
-function ChapterHead({
-  n,
-  name,
-  title,
-  rust = false,
-  aside,
-}: {
-  n: string;
-  name: string;
-  title: string;
-  rust?: boolean;
-  aside?: string;
-}) {
-  return (
-    <div className="mmcHead">
-      <div>
-        <span className="mmcKicker">Chapter {n} · {name}</span>
-        <h2>{title}</h2>
-      </div>
-      <div className="mmcHeadRight">
-        {aside && <p className="mmcAside">{aside}</p>}
-        <span className={rust ? 'mmcNumeral mmcNumeralRust' : 'mmcNumeral'}>{n}</span>
-      </div>
-    </div>
-  );
-}
-
 /* ---- Chapter 1 ------------------------------------------------------- */
 
 const BACKERS = [
@@ -200,11 +166,10 @@ const BACKERS = [
   { id: 'makerspace', label: 'Maze materials', name: 'UCD Innovation Academy & Makerspace', text: 'Gave us the materials to manufacture the maze.', stat: '16×16', unit: 'maze, built from their materials' },
 ];
 
-function ChapterOne() {
+export function MicromouseOne({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section id="ch1" className="mmcChapter mmcCh1">
-      <div className="mmcInner">
-        <ChapterHead n="01" name="The idea" title="Nobody needed to know anything already." />
+    <div className="mmc">
+        <ChapterHead chapter={chapter} title="Nobody needed to know anything already." />
 
         <div className="mmcIntro">
           <div className="mmcProse">
@@ -284,8 +249,7 @@ function ChapterOne() {
             </article>
           ))}
         </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -375,16 +339,12 @@ const KIT = [
   ['2× GA12-N20 micro gear motors with Hall encoders', 'drive the wheels and report how far they have turned.'],
 ];
 
-function ChapterTwo() {
+export function MicromouseTwo({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section id="ch2" className="mmcChapter mmcCh2">
-      <div className="mmcInner">
-        <ChapterHead
-          n="02"
-          name="Design & prep"
-          title="Same box of parts. Every team."
-          aside="The team designed and 3D printed the mouse itself. We made 25 kits for the 20 teams and presoldered every one, so all a team had to bring was a battery."
-        />
+    <div className="mmc">
+        <ChapterHead chapter={chapter} title="Same box of parts. Every team.">
+          <p>The team designed and 3D printed the mouse itself. We made 25 kits for the 20 teams and presoldered every one, so all a team had to bring was a battery.</p>
+        </ChapterHead>
         <div className="mmcTimeline">
           <span className="mmcSpine" aria-hidden="true" />
 
@@ -396,7 +356,7 @@ function ChapterTwo() {
               media={
                 <div className="mmcGrid mmcFeature">
                   <div className="mmcSpan2" style={{ aspectRatio: '4 / 3' }}>
-                    <MouseCadViewer />
+                    <WhenVisible className="mmcCad"><MouseCadViewer /></WhenVisible>
                   </div>
                   <Slot label="The printed case with the IMU, motor driver and ESP32 laid out" src="/projects/micromouse/design/case-printed.webp" />
                   <Slot label="Wired up inside the case" src="/projects/micromouse/design/case-wired.webp" />
@@ -469,8 +429,7 @@ function ChapterTwo() {
             <HelpPortal />
           </Step>
         </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -486,11 +445,10 @@ const REELS: { name: string; ig?: string; h?: number }[] = [
   { name: 'Reel 05', ig: 'DdtK5RQoWP5', h: 444 },
 ];
 
-function ChapterThree() {
+export function MicromouseThree({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section id="ch3" className="mmcChapter mmcCh3">
-      <div className="mmcInner">
-        <ChapterHead n="03" name="The hype & the day" title="It knows the way out." rust />
+    <div className="mmc">
+        <ChapterHead chapter={chapter} title="It knows the way out." />
 
         <div className="mmcPosters">
           <MicromousePosters />
@@ -597,8 +555,7 @@ function ChapterThree() {
             </Post>
           </Step>
         </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -615,11 +572,10 @@ const AFTERMATH_POSTS: { url: string; caption?: string }[] = [
   { url: 'https://www.linkedin.com/feed/update/urn:li:activity:7509748241383440384/' },
 ];
 
-function ChapterFour() {
+export function MicromouseFour({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section id="ch4" className="mmcChapter mmcCh4">
-      <div className="mmcInner">
-        <ChapterHead n="04" name="Aftermath" title="The event, in LinkedIn posts." />
+    <div className="mmc">
+        <ChapterHead chapter={chapter} title="Then people posted about it." />
         {AFTERMATH_POSTS.length > 0 ? (
           <div className="mmcPosts">
             {AFTERMATH_POSTS.map((p) => (
@@ -629,8 +585,7 @@ function ChapterFour() {
         ) : (
           <p className="mmcEmpty">LinkedIn posts go here.</p>
         )}
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -646,140 +601,15 @@ const CREDITS: string[] = [
   'A huge amount of work went into making this happen, and many people behind the scenes made it possible. Thank you to everyone who helped pull it off.',
 ];
 
-function ChapterFive() {
+export function MicromouseFive({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section id="ch5" className="mmcChapter mmcCh5">
-      <div className="mmcInner">
-        <ChapterHead
-          n="05"
-          name="Credits"
-          title="Made possible by."
-        />
+    <div className="mmc">
+        <ChapterHead chapter={chapter} title="It took a lot of people." />
         <div className="mmcProse mmcCreditsProse">
           {CREDITS.map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---- The book -------------------------------------------------------- */
-
-export default function MicromouseChapters() {
-  const [chapter, setChapter] = useState<Chapter>(1);
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const leafRef = useRef<HTMLDivElement>(null);
-  const pageRef = useRef<HTMLDivElement>(null);
-
-  // Open on the chapter named in the URL hash (#ch1..#ch3).
-  useEffect(() => {
-    const read = () => {
-      const m = /^#ch([1-5])$/.exec(window.location.hash);
-      if (m) setChapter(Number(m[1]) as Chapter);
-    };
-    read();
-    window.addEventListener('hashchange', read);
-    return () => window.removeEventListener('hashchange', read);
-  }, []);
-
-  const go = useCallback(
-    (to: Chapter) => {
-      if (to === chapter) return;
-      const forward = to > chapter;
-      const from = chapter;
-
-      const tabs = tabsRef.current;
-      if (tabs) {
-        const top = tabs.getBoundingClientRect().top + window.scrollY;
-        if (window.scrollY > top) window.scrollTo({ top, behavior: 'auto' });
-      }
-      setChapter(to);
-      try {
-        window.history.replaceState(null, '', `#ch${to}`);
-      } catch {}
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const leaf = leafRef.current;
-      const page = pageRef.current;
-      if (leaf?.animate) {
-        leaf.style.background = CHAPTERS[(forward ? from : to) - 1].bg;
-        leaf.animate(
-          forward
-            ? [
-                { transform: 'rotateY(0deg)', opacity: 1, boxShadow: '0 0 0 rgba(0,0,0,0)' },
-                { transform: 'rotateY(-95deg)', opacity: 1, boxShadow: '-30px 0 60px rgba(0,0,0,.25)' },
-              ]
-            : [
-                { transform: 'rotateY(-95deg)', opacity: 1 },
-                { transform: 'rotateY(0deg)', opacity: 1, offset: 0.9 },
-                { transform: 'rotateY(0deg)', opacity: 0 },
-              ],
-          { duration: 720, easing: 'cubic-bezier(.45,.05,.25,1)' },
-        );
-      }
-      page?.animate?.([{ filter: 'brightness(.75)' }, { filter: 'brightness(1)' }], {
-        duration: 720,
-        easing: 'ease-out',
-      });
-    },
-    [chapter],
-  );
-
-  const prev = CHAPTERS[chapter - 2];
-  const next = CHAPTERS[chapter];
-
-  return (
-    <div className="mmc">
-      <div ref={tabsRef} className="mmcTabs">
-        <span className="mmcTabsLabel">The story in five chapters</span>
-        <div className="mmcTabList" role="tablist">
-          {CHAPTERS.map((c) => (
-            <button
-              key={c.n}
-              type="button"
-              role="tab"
-              aria-selected={chapter === c.n}
-              className="mmcTab"
-              data-active={chapter === c.n}
-              style={{ background: c.bg, borderBottomColor: chapter === c.n ? c.bg : undefined }}
-              onClick={() => go(c.n)}
-            >
-              <span className="mmcTabNum">0{c.n}</span>
-              {c.tab}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mmcStage">
-        <div ref={leafRef} className="mmcLeaf" aria-hidden="true" />
-        <div ref={pageRef} className="mmcPage">
-          {chapter === 1 && <ChapterOne />}
-          {chapter === 2 && <ChapterTwo />}
-          {chapter === 3 && <ChapterThree />}
-          {chapter === 4 && <ChapterFour />}
-          {chapter === 5 && <ChapterFive />}
-        </div>
-      </div>
-
-      <div className="mmcFoot">
-        {prev ? (
-          <button type="button" className="mmcFootBtn" onClick={() => go(prev.n)}>
-            <span>← Previous chapter</span>
-            <b>{prev.tab}</b>
-          </button>
-        ) : (
-          <span />
-        )}
-        {next && (
-          <button type="button" className="mmcFootBtn mmcFootNext" onClick={() => go(next.n)}>
-            <span>Turn the page →</span>
-            <b>{next.tab}</b>
-          </button>
-        )}
-      </div>
     </div>
   );
 }

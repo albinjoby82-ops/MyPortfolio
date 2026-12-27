@@ -1,22 +1,9 @@
-import './GaelForcePrototyping.css';
+import ChapterHead from './chapters/ChapterHead';
+import type { ChapterMeta } from '@/lib/chapters';
 
-export default function GaelForcePrototyping() {
+export default function GaelForcePrototyping({ chapter }: { chapter: ChapterMeta }) {
   return (
-    <section
-      className="gaelForcePrototyping gutter"
-      aria-labelledby="galeforce-prototyping-title"
-    >
-      <div className="gaelForcePrototypingInner">
-        <div className="gaelForcePrototypingIntro">
-          <div>
-            <span className="galeForceKicker">04 · Prototyping</span>
-            <h2 id="galeforce-prototyping-title">
-              We couldn&apos;t buy the final components yet, but we could start
-              engineering.
-            </h2>
-          </div>
-
-          <div className="gaelForcePrototypingCopy">
+    <ChapterHead chapter={chapter} title="We couldn't buy the parts yet, so we started engineering without them.">
             <p>
               It took until September to raise enough money and establish an
               approved purchasing route with UCD&apos;s School of Electrical and
@@ -55,9 +42,6 @@ export default function GaelForcePrototyping() {
               learn quickly and make better-informed decisions before working
               with the official components.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    </ChapterHead>
   );
 }
