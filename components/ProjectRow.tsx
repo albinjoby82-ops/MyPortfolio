@@ -30,7 +30,7 @@ function Cover({ project, lead }: { project: Project; lead: boolean }) {
       style={{ backgroundColor: project.tint }}
     >
       {project.slug === "cubi" && media.src ? (
-        <div className="absolute inset-0 grid grid-cols-[64%_36%] bg-[#111525]">
+        <div className="absolute inset-0 grid grid-cols-[64%_36%] grid-rows-[100%] bg-[#111525]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={media.src}

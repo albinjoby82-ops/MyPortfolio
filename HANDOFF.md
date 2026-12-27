@@ -148,6 +148,7 @@ components/
   ProjectList.tsx         client — filter chips + card grid
   ContactBand.tsx         dark footer band
   Prose.tsx               long-form markdown renderer
+  AiExperiments.tsx       AI page chapters; the 3D clock is its header hero
   CubiPortal.tsx          original NFC tap interaction
   CubiLogoLab.tsx         live Claude/Bambu logo presets on real Cubi Base
   CubiColourLab.tsx       original Cubi board-colour selector + real model

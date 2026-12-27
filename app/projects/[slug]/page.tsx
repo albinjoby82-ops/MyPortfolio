@@ -32,14 +32,7 @@ import {
 } from "@/components/GaelForceOdomPod";
 import SnowflakePcb from "@/components/SnowflakePcb";
 import RobotArmTesting from "@/components/RobotArmTesting";
-import {
-  AiCad,
-  AiLessons,
-  AiShortVersion,
-  AiSkills,
-  AiStudySites,
-  AiTests,
-} from "@/components/AiExperiments";
+import { AiBuilds, AiClockHero, AiFlipClock, AiGap, AiRules } from "@/components/AiExperiments";
 import {
   MicromouseFive,
   MicromouseFour,
@@ -91,12 +84,10 @@ const CHAPTERS: Record<string, Partial<Record<string, (c: ChapterMeta) => ReactN
     "order-to-print": (c) => <CubiWorkflow chapter={c} />,
   },
   "ai-experiments": {
-    "short-version": (c) => <AiShortVersion chapter={c} />,
-    "each-test": (c) => <AiTests chapter={c} />,
-    "study-sites": (c) => <AiStudySites chapter={c} />,
-    skills: (c) => <AiSkills chapter={c} />,
-    cad: (c) => <AiCad chapter={c} />,
-    lessons: (c) => <AiLessons chapter={c} />,
+    "flip-clock": (c) => <AiFlipClock chapter={c} />,
+    "what-i-made": (c) => <AiBuilds chapter={c} />,
+    "got-it-wrong": (c) => <AiGap chapter={c} />,
+    "how-i-work": (c) => <AiRules chapter={c} />,
   },
 };
 
@@ -363,7 +354,11 @@ export default async function ProjectPage({
               </div>
             )}
 
-            <Hero project={project} gallery={gallery} />
+            {project.slug === "ai-experiments" ? (
+              <AiClockHero />
+            ) : (
+              <Hero project={project} gallery={gallery} />
+            )}
           </div>
 
           <aside className="projectAside">
